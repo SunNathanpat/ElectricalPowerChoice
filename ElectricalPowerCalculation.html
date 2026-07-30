@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電力工学 定期試験 — 計算問題 完全解説</title>
+<style>
+:root{
+  --paper:#E7EDEA; --card:#FCFDFD; --ink:#17201D; --ink-2:#5C6B66; --ink-3:#8A9993;
+  --rule:#C9D5D0; --rule-2:#DEE7E3;
+  --ai:#1B5A6B; --ai-bg:#E8F1F3;
+  --shu:#C2352A; --shu-bg:#FAEAE8;
+  --ochre:#8E6E1F; --ochre-bg:#F6F0DE;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono","Courier New",monospace;
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","MS Mincho",serif;
+  --math:"Latin Modern Math","Cambria Math","Times New Roman",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--gothic);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 96px}
+
+/* ---------- math primitives ---------- */
+.eq{
+  background:#F4F8F6;border:1px solid var(--rule-2);border-left:3px solid var(--ai);
+  padding:16px 14px;margin:15px 0;text-align:center;overflow-x:auto;
+}
+.eq.box{border-left-width:3px;border-color:var(--ai);background:#EAF2F4;border-width:2px}
+.eq .lbl{
+  display:block;font-family:var(--gothic);font-size:10.5px;letter-spacing:.14em;
+  color:var(--ink-3);font-weight:700;margin-bottom:9px;text-align:left;
+}
+.r{
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:nowrap;
+  font-family:var(--math);font-size:18px;line-height:1.15;white-space:nowrap;gap:.16em;
+}
+.r+.r{margin-top:13px}
+var{font-family:var(--math);font-style:italic;letter-spacing:.01em}
+.op{margin:0 .3em;font-family:var(--math)}
+.u{font-family:var(--gothic);font-size:.72em;color:var(--ink-2);margin-left:.35em;white-space:nowrap}
+.jpv{font-family:var(--gothic);font-size:.72em;letter-spacing:.02em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .28em}
+.fr>span{display:block;padding:.16em .55em;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.6px solid currentColor}
+.rt{display:inline-flex;align-items:stretch;margin:0 .1em}
+.rt>i{font-style:normal;font-family:var(--math);display:flex;align-items:center;font-size:1.45em;line-height:.8;margin-right:-.04em}
+.rt>span{border-top:1.6px solid currentColor;padding:.22em .4em 0 .22em;display:flex;align-items:center}
+.rt.t2>i{font-size:2.5em;line-height:.72}
+.rt.t3>i{font-size:3.4em;line-height:.68}
+.ans{color:var(--ai);font-weight:700;border:2px solid var(--ai);padding:.15em .55em;border-radius:2px;background:#fff}
+.hl{background:#FCF3D4;padding:0 .2em;border-radius:2px}
+
+/* ---------- structure ---------- */
+header.hero{padding:44px 0 28px}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--ink-3);font-weight:700;margin:0 0 12px}
+h1{font-size:clamp(27px,5.2vw,40px);line-height:1.28;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+h1 small{display:block;font-size:.42em;font-weight:600;color:var(--ink-2);letter-spacing:.04em;margin-top:9px}
+.lede{font-family:var(--mincho);font-size:16px;line-height:1.95;color:var(--ink-2);margin:20px 0 0;max-width:62ch}
+.lede b{color:var(--ink);font-weight:700}
+
+.overview{background:var(--card);border:1px solid var(--rule);padding:18px 20px;margin:30px 0 0}
+.overview h2{font-size:12px;letter-spacing:.2em;margin:0 0 14px;font-weight:800}
+
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+table.t th,table.t td{border:1px solid var(--rule-2);padding:7px 10px;text-align:left;line-height:1.6;vertical-align:top}
+table.t th{background:#F2F6F4;font-weight:700;font-size:12px}
+table.t td.c,table.t th.c{text-align:center}
+table.t td.y{color:var(--ai);font-weight:700}
+table.t td.n{color:var(--ink-3)}
+table.t tr.hi td{background:var(--ai-bg)}
+
+.pat{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ai);margin:34px 0;padding:20px 22px 8px}
+.pat.opt{border-left-color:var(--ochre)}
+.pat-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.pn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+.pt{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.pe{font-family:var(--mincho);font-size:13px;color:var(--ink-3);font-style:italic;margin:0 0 12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.tag{font-size:10.5px;letter-spacing:.06em;font-weight:700;padding:2.5px 8px;border:1px solid var(--rule);border-radius:2px;color:var(--ink-2);background:#F2F6F4;white-space:nowrap}
+.tag.on{color:var(--ai);border-color:#A9C9D1;background:var(--ai-bg)}
+.tag.pred{color:var(--shu);border-color:#E2B4AF;background:var(--shu-bg)}
+
+h3.st{font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--ink);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h3.st:first-of-type{margin-top:18px}
+
+.src{background:#F7F5F0;border:1px solid #DED8CB;padding:14px 16px;margin:0 0 8px;font-family:var(--mincho);font-size:13.5px;line-height:1.95}
+.src .who{
+  display:block;font-family:var(--gothic);font-size:10.5px;letter-spacing:.12em;font-weight:700;
+  color:#8A7C5E;margin-bottom:7px;
+}
+.src b{font-weight:700;color:var(--ink)}
+.tr{font-family:var(--mincho);font-size:13px;font-style:italic;color:var(--ink-2);line-height:1.8;margin:0 0 4px;padding-left:14px;border-left:2px solid var(--rule-2)}
+
+p.txt{font-size:14.5px;line-height:1.9;margin:10px 0}
+p.txt b{font-weight:700}
+ol.steps{margin:12px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps>li{
+  counter-increment:s;position:relative;padding:0 0 4px 34px;margin-bottom:16px;
+}
+ol.steps>li::before{
+  content:"Step " counter(s);position:absolute;left:0;top:2px;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--ai);
+  writing-mode:vertical-rl;letter-spacing:.1em;
+}
+ol.steps>li>b{display:block;font-size:14.5px;margin-bottom:4px}
+
+.warn{background:var(--shu-bg);border:1px solid #E7C4C0;border-left:3px solid var(--shu);padding:13px 15px;margin:16px 0;font-size:13.5px;line-height:1.85}
+.warn .lbl{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--shu);margin-bottom:5px}
+.warn b{color:var(--ink)}
+.tip{background:var(--ai-bg);border:1px solid #B6D0D6;border-left:3px solid var(--ai);padding:13px 15px;margin:16px 0;font-size:13.5px;line-height:1.85}
+.tip .lbl{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--ai);margin-bottom:5px}
+.note{background:var(--ochre-bg);border:1px solid #E3D5AC;border-left:3px solid var(--ochre);padding:13px 15px;margin:16px 0;font-size:13.5px;line-height:1.85}
+.note .lbl{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--ochre);margin-bottom:5px}
+
+.diagram{font-family:var(--mono);font-size:12px;line-height:1.8;background:#F4F8F6;border:1px solid var(--rule-2);padding:14px 16px;margin:14px 0;overflow-x:auto;white-space:pre}
+
+.prio{border:2px solid var(--ink);background:var(--card);padding:20px 22px;margin:34px 0 0}
+.prio h2{font-size:12px;letter-spacing:.2em;margin:0 0 14px;font-weight:800}
+.prio ol{margin:0;padding-left:20px}
+.prio li{font-size:14.5px;line-height:1.8;margin-bottom:9px;font-weight:700}
+.prio li span{font-weight:400;color:var(--ink-2);font-size:13.5px;display:block}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3);line-height:1.8}
+
+@media (max-width:640px){
+  .wrap{padding:0 13px 72px}
+  .r{font-size:15px}
+  .pat{padding:16px 15px 6px}
+  .pt{font-size:17px}
+  ol.steps>li{padding-left:0}
+  ol.steps>li::before{position:static;writing-mode:horizontal-tb;display:block;margin-bottom:3px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
+@media print{
+  :root{--paper:#fff;--card:#fff;--rule:#999;--rule-2:#ccc;--ink:#000;--ink-2:#333;--ink-3:#555}
+  body{font-size:10pt;background:#fff}
+  .wrap{max-width:none;padding:0}
+  .pat,.eq,.warn,.tip,.note,table.t,.overview,.prio{break-inside:avoid;page-break-inside:avoid}
+  h3.st{break-after:avoid}
+  header.hero{padding:0 0 10px}
+  h1{font-size:20pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">2026年度 定期試験 対策</p>
+  <h1>計算問題 完全解説
+    <small>4EELR 電力工学（担当教員：李暁楊）</small></h1>
+  <p class="lede">
+    2024・2025年度の定期試験と2026年度の中間試験に出た計算問題を、<b>出題文そのまま・訳・式の導出・数値解答</b>まで通しで並べたもの。
+    2026年度中間試験が2025年度中間試験の<b>完全なコピー</b>だったことから、定期も<b>2025年度の再利用</b>が最有力。数値もそのまま覚えていい。
+  </p>
+</header>
+
+<section class="overview">
+  <h2>出題実績と2026年度の予測</h2>
+  <table class="t">
+    <tr><th>パターン</th><th class="c">2024 定期</th><th class="c">2025 定期</th><th class="c">2026 中間</th><th class="c">2026 定期 予測</th></tr>
+    <tr class="hi"><td>① ランキンサイクル構成図</td><td class="c y">1（5点）</td><td class="c y">1（5点）</td><td class="c y">1（5点）</td><td class="c y">ほぼ確実</td></tr>
+    <tr><td>② 水力 年間発生電力量</td><td class="c y">2（5点）</td><td class="c n">—</td><td class="c y">2（5点）</td><td class="c">高</td></tr>
+    <tr class="hi"><td>③ 風車の直径</td><td class="c y">3（5点）</td><td class="c y">2（5点）</td><td class="c y">6（5点）</td><td class="c y">ほぼ確実</td></tr>
+    <tr class="hi"><td>④ 電線荷重・たるみ</td><td class="c y">4（5点）</td><td class="c y">3（5点）</td><td class="c y">7（5点）</td><td class="c y">ほぼ確実</td></tr>
+    <tr class="hi"><td>⑤ 実長・温度変化</td><td class="c y">5（5点）</td><td class="c y">4（5点）</td><td class="c y">8（5点）</td><td class="c y">ほぼ確実</td></tr>
+    <tr class="hi"><td>⑥ 三相短絡（単位法）</td><td class="c y">6（5点）</td><td class="c y">5（10点）</td><td class="c n">—</td><td class="c y">ほぼ確実</td></tr>
+    <tr class="hi"><td>⑦ 一線地絡（対称座標法）</td><td class="c y">7（10点）</td><td class="c y">6（10点）</td><td class="c n">—</td><td class="c y">ほぼ確実</td></tr>
+    <tr><td>⑧ カルノー効率／石炭消費／タービン効率</td><td class="c n">—</td><td class="c n">—</td><td class="c y">3・4・5</td><td class="c">中</td></tr>
+  </table>
+  <p class="txt" style="font-size:13px;color:var(--ink-2);margin-bottom:0">
+    定期試験は <b>2024年度＝7問／2025年度＝6問</b>、いずれも <b>40点満点</b>。⑥⑦の配点が年によって 5点 と 10点 で揺れる。
+  </p>
+</section>
+
+
+<!-- ============ ① ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ①</span><span class="pt">ランキンサイクルの構成図</span></div>
+  <p class="pe">Draw the Rankine cycle: name each device and mark the direction of steam / water flow.</p>
+  <div class="tags"><span class="tag on">2024定期 問1</span><span class="tag on">2025定期 問1</span><span class="tag on">2026中間 問1</span><span class="tag pred">2026定期 ほぼ確実</span><span class="tag">5点</span></div>
+
+  <h3 class="st">出題文（三年とも同一）</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-1（満点5点）</span>
+    ランキンサイクルの構成図を描け。<b>各設備の名前及び蒸気や水の循環方向を明記せよ。</b>
+  </div>
+  <p class="tr">Draw a diagram of the Rankine cycle. Label the name of each item of equipment, and indicate the direction in which the steam and water circulate.</p>
+
+  <h3 class="st">解答</h3>
+  <p class="txt">計算はないが、<b>矢印と流体の種類</b>を書かないと減点される。設備の箱だけ描いても点にならない。</p>
+
+  <div class="diagram">          高温高圧の蒸気 →
+  ┌──────────┐        ┌──────────┐       ┌────────┐
+  │  ボイラ   │───────▶│ タービン  │──────▶│ 発電機 │
+  └──────────┘        └──────────┘       └────────┘
+        ▲                    │
+        │ 高圧水（給水）      │ 低圧の湿り蒸気
+        │                    ▼
+  ┌──────────┐        ┌──────────┐
+  │ 給水ポンプ │◀───────│  復水器   │◀── 冷却水（海水）
+  └──────────┘  復水(水) └──────────┘</div>
+
+  <table class="t">
+    <tr><th>設備</th><th>熱力学的過程</th><th>何が起きるか</th></tr>
+    <tr><td>ボイラ</td><td>定圧受熱（等圧加熱）</td><td>水 → 過熱蒸気</td></tr>
+    <tr><td>タービン</td><td>断熱膨張（等エントロピー膨張）</td><td>ここで<b>仕事を取り出す</b></td></tr>
+    <tr><td>復水器</td><td>定圧放熱</td><td>湿り蒸気 → 飽和水（冷却水で等圧冷却）</td></tr>
+    <tr><td>給水ポンプ</td><td>断熱圧縮</td><td>ボイラ圧力まで昇圧</td></tr>
+  </table>
+
+  <div class="tip"><span class="lbl">部分点の稼ぎ方</span>
+    4つの過程名を余白に書き添える。図が雑でも過程名が合っていれば拾ってもらえる。<b>2026年度中間ではあなたはここで −1</b>（発電機か矢印が抜けていた）。
+  </div>
+</section>
+
+
+<!-- ============ ② ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ②</span><span class="pt">水力発電 — 年間発生電力量</span></div>
+  <p class="pe">Annual energy output of a hydroelectric site from catchment area and rainfall.</p>
+  <div class="tags"><span class="tag on">2024定期 問2</span><span class="tag">2025定期 なし</span><span class="tag on">2026中間 問2</span><span class="tag pred">2026定期 高</span><span class="tag">5点</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2026年度 中間試験 三-2（満点5点）</span>
+    流域面積 <b>5000000 [km²]</b>，1年間の総降雨量 <b>2000 [mm]</b> の水力地点がある。<b>流出係数を80%</b>とした場合の<b>年間発生電力量[TWh]</b>を求めよ。ただし，<b>有効落差 50 [m]</b>，<b>発電所総合効率70%</b>とする。
+  </div>
+  <p class="tr">A hydro site has a catchment area of 5,000,000 km² and total annual rainfall of 2000 mm. Taking the runoff coefficient as 80%, find the annual energy generated in TWh. Assume an effective head of 50 m and an overall plant efficiency of 70%.</p>
+  <div class="src"><span class="who">2024年度 定期試験 三-2（満点5点）</span>
+    流域面積 <b>1,300,000 [km²]</b>，1年間の総降雨量 <b>1100 [mm]</b> の水力地点がある。<b>流出係数を70%</b>とした場合の<b>年間発生電力量[kWh]</b> はいくらか。ただし，<b>有効落差 110 [m]</b>，<b>発電所総合効率80%</b>とする。
+  </div>
+
+  <h3 class="st">式の導出 — 3段階で組み立てる</h3>
+  <ol class="steps">
+    <li><b>1年間に流入する水の体積</b>　面積は km²、雨量は mm、そのうち流出係数 <var>k</var> の分だけが川に出る。
+      <div class="eq"><span class="lbl">単位換算を含めた体積</span>
+        <div class="r">
+          <var>V</var><span class="op">=</span>
+          <var>A</var><span class="op">×</span>10<sup>6</sup><span class="op">×</span>
+          <var>Y</var><span class="op">×</span>10<sup>−3</sup><span class="op">×</span><var>k</var>
+          <span class="op">=</span>1000<var>A</var><var>Y</var><var>k</var>
+          <span class="u">[m³/年]</span>
+        </div>
+      </div>
+    </li>
+    <li><b>平均流量に直す</b>　1年 = 31,536,000 秒。
+      <div class="eq">
+        <div class="r">
+          <var>Q</var><span class="op">=</span>
+          <span class="fr"><span>1000<var>A</var><var>Y</var><var>k</var></span><span>365 × 24 × 60 × 60</span></span>
+          <span class="op">=</span>
+          <span class="fr"><span>1000<var>A</var><var>Y</var><var>k</var></span><span>31,536,000</span></span>
+          <span class="u">[m³/s]</span>
+        </div>
+      </div>
+    </li>
+    <li><b>流量から出力へ</b>　毎秒の位置エネルギーは <var>ρ</var><var>g</var><var>Q</var><var>H</var>。<var>ρ</var>=1000 なので kW に直すと係数は 9.8 だけ残る。
+      <div class="eq box"><span class="lbl">この2本を覚える</span>
+        <div class="r"><var>P</var><span class="op">=</span>9.8 <var>Q</var><var>H</var><var>η</var><span class="u">[kW]</span></div>
+        <div class="r"><var>E</var><sub class="jpv">年間</sub><span class="op">=</span><var>P</var><span class="op">×</span>8760<span class="u">[kWh]</span></div>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="st">解答 — 2026年度中間の数値</h3>
+  <div class="eq">
+    <div class="r"><var>V</var><span class="op">=</span>1000<span class="op">×</span>5×10<sup>6</sup><span class="op">×</span>2000<span class="op">×</span>0.8<span class="op">=</span>8×10<sup>12</sup><span class="u">m³</span></div>
+    <div class="r"><var>Q</var><span class="op">=</span>
+      <span class="fr"><span>8×10<sup>12</sup></span><span>3.1536×10<sup>7</sup></span></span>
+      <span class="op">=</span>253,678<span class="u">m³/s</span></div>
+    <div class="r"><var>P</var><span class="op">=</span>9.8<span class="op">×</span>253,678<span class="op">×</span>50<span class="op">×</span>0.7<span class="op">=</span>8.70×10<sup>7</sup><span class="u">kW</span></div>
+    <div class="r"><var>E</var><span class="op">=</span>8.70×10<sup>7</sup><span class="op">×</span>8760<span class="op">=</span>7.62×10<sup>11</sup><span class="u">kWh</span><span class="op">=</span><span class="ans">762 TWh</span></div>
+  </div>
+
+  <h3 class="st">解答 — 2024年度定期の数値</h3>
+  <div class="eq">
+    <div class="r"><var>Q</var><span class="op">=</span>
+      <span class="fr"><span>1000 × 1.3×10<sup>6</sup> × 1100 × 0.7</span><span>31,536,000</span></span>
+      <span class="op">=</span>31,742<span class="u">m³/s</span></div>
+    <div class="r"><var>P</var><span class="op">=</span>9.8<span class="op">×</span>31,742<span class="op">×</span>110<span class="op">×</span>0.8<span class="op">=</span>2.74×10<sup>7</sup><span class="u">kW</span></div>
+    <div class="r"><var>E</var><span class="op">=</span>2.74×10<sup>7</sup><span class="op">×</span>8760<span class="op">=</span><span class="ans">2.40×10<sup>11</sup> kWh</span></div>
+  </div>
+
+  <div class="warn"><span class="lbl">あなたが −3 された箇所</span>
+    2026年度中間で <span class="hl">9.8 × 50 × 253678 ÷ 3600 × 0.7</span> と書いていた。<b>この 3600 はどこにも入らない。</b><br>
+    <b>9.8<var>QHη</var> の時点ですでに kW</b>（<var>ρ</var>=1000 と W→kW の ÷1000 が打ち消し合うため）。エネルギーにするには<b>時間を掛ける</b>だけで、秒数で割る場面はない。
+  </div>
+  <div class="tip"><span class="lbl">検算（エネルギー先行で解く方法）</span>
+    <div class="r" style="font-size:16px">
+      <var>E</var><span class="op">=</span>
+      <span class="fr"><span><var>ρ</var> <var>g</var> <var>V</var> <var>H</var> <var>η</var></span><span>3.6×10<sup>6</sup></span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>1000 × 9.8 × 8×10<sup>12</sup> × 50 × 0.7</span><span>3.6×10<sup>6</sup></span></span>
+      <span class="op">=</span>7.62×10<sup>11</sup><span class="u">kWh</span>
+    </div>
+    <p class="txt" style="margin-bottom:0;font-size:13px">同じ答えになる。こちらでは 3600 が <b>J→kWh の 3.6×10<sup>6</sup></b> として現れ、代わりに 8760 は出てこない。どちらか一方だけ。</p>
+  </div>
+</section>
+
+
+<!-- ============ ③ ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ③</span><span class="pt">風車の直径</span></div>
+  <p class="pe">Rotor diameter required for a given wind-turbine capacity.</p>
+  <div class="tags"><span class="tag on">2024定期 問3</span><span class="tag on">2025定期 問2</span><span class="tag on">2026中間 問6</span><span class="tag pred">2026定期 ほぼ確実</span><span class="tag">5点</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-2（満点5点）</span>
+    風力発電機の容量が大きくすると，風車の直径も大きくしないといけない。たとえ <b>1.5[MW], 5[MW], 10[MW], 18[MW]</b> の発電機に必要な風車の直径は約何メートルが必要するかを計算せよ。ただし，<b>空気密度を1.225[kg/m3]</b>，<b>風速を10[m/s]</b>，<b>風車の効率を0.5</b>，<b>増速機及び発電機の効率を0.8</b>とする。
+  </div>
+  <p class="tr">As the capacity of a wind turbine increases, the rotor diameter must also increase. Calculate approximately what rotor diameter, in metres, is required for generators of 1.5, 5, 10 and 18 MW. Take air density as 1.225 kg/m³, wind speed 10 m/s, rotor efficiency 0.5, and combined gearbox-and-generator efficiency 0.8.</p>
+
+  <h3 class="st">式の導出</h3>
+  <p class="txt">受風面積 <var>A</var> を速度 <var>v</var> で通過する空気の質量流量は <var>ṁ</var> = <var>ρ</var><var>A</var><var>v</var>。したがって風の運動エネルギー流（風力）は：</p>
+  <div class="eq">
+    <div class="r">
+      <var>P</var><sub class="jpv">wind</sub><span class="op">=</span>
+      <span class="fr"><span>1</span><span>2</span></span>
+      <var>ṁ</var><var>v</var><sup>2</sup><span class="op">=</span>
+      <span class="fr"><span>1</span><span>2</span></span>
+      <var>ρ</var><var>A</var><var>v</var><sup>3</sup>
+    </div>
+  </div>
+  <p class="txt">ロータの円板 <var>A</var> = <var>πD</var><sup>2</sup>⁄4 を代入し、2つの効率を掛ける：</p>
+  <div class="eq">
+    <div class="r">
+      <var>P</var><span class="op">=</span>
+      <span class="fr"><span>1</span><span>2</span></span>
+      <span class="op">·</span>
+      <span class="fr"><span><var>πD</var><sup>2</sup></span><span>4</span></span>
+      <span class="op">·</span><var>ρ</var><var>v</var><sup>3</sup><var>η</var><sub>1</sub><var>η</var><sub>2</sub>
+      <span class="op">=</span>
+      <span class="fr"><span><var>π</var></span><span>8</span></span>
+      <var>ρ</var><var>D</var><sup>2</sup><var>v</var><sup>3</sup><var>η</var><sub>1</sub><var>η</var><sub>2</sub>
+    </div>
+  </div>
+  <div class="eq box"><span class="lbl">これを覚える</span>
+    <div class="r">
+      <var>D</var><span class="op">=</span>
+      <span class="rt t3"><i>√</i><span>
+        <span class="fr"><span>8<var>P</var></span><span><var>π</var> <var>ρ</var> <var>v</var><sup>3</sup> <var>η</var><sub>1</sub> <var>η</var><sub>2</sub></span></span>
+      </span></span>
+    </div>
+  </div>
+
+  <div class="tip"><span class="lbl">4分は短縮できる時短</span>
+    毎年<b>4つの容量</b>を聞かれる。<var>P</var> 以外を先に潰して <var>D</var> = <var>k</var>√<var>P</var> の形にすれば、あとは電卓に容量を入れるだけ。
+    <div class="r" style="font-size:16px;margin-top:10px">
+      <var>k</var><span class="op">=</span>
+      <span class="rt t3"><i>√</i><span>
+        <span class="fr"><span>8</span><span><var>π</var> <var>ρ</var> <var>v</var><sup>3</sup> <var>η</var><sub>1</sub> <var>η</var><sub>2</sub></span></span>
+      </span></span>
+    </div>
+  </div>
+
+  <h3 class="st">解答 — 2025年度定期（<var>η</var><sub>1</sub>=0.5, <var>η</var><sub>2</sub>=0.8）</h3>
+  <div class="eq">
+    <div class="r">
+      <var>k</var><span class="op">=</span>
+      <span class="rt t3"><i>√</i><span>
+        <span class="fr"><span>8</span><span><var>π</var> × 1.225 × 1000 × 0.5 × 0.8</span></span>
+      </span></span>
+      <span class="op">=</span>
+      <span class="rt"><i>√</i><span>5.197×10<sup>−3</sup></span></span>
+      <span class="op">=</span>0.0721
+    </div>
+  </div>
+  <table class="t">
+    <tr><th class="c">容量</th><th class="c">1.5 MW</th><th class="c">5 MW</th><th class="c">10 MW</th><th class="c">18 MW</th></tr>
+    <tr><td class="c"><b>直径 <var>D</var></b></td><td class="c y">88.3 m</td><td class="c y">161.2 m</td><td class="c y">228.0 m</td><td class="c y">305.9 m</td></tr>
+  </table>
+
+  <h3 class="st">解答 — 2026年度中間（<var>η</var><sub>1</sub>=0.48, <var>η</var><sub>2</sub>=0.85）→ <var>k</var> = 0.0714</h3>
+  <table class="t">
+    <tr><th class="c">容量</th><th class="c">3 MW</th><th class="c">10 MW</th><th class="c">15 MW</th><th class="c">20 MW</th></tr>
+    <tr><td class="c"><b>直径 <var>D</var></b></td><td class="c y">123.6 m</td><td class="c y">225.7 m</td><td class="c y">276.5 m</td><td class="c y">319.2 m</td></tr>
+  </table>
+
+  <h3 class="st">解答 — 2024年度定期（<var>η</var><sub>1</sub>=0.52, <var>η</var><sub>2</sub>=0.88）→ <var>k</var> = 0.0674</h3>
+  <table class="t">
+    <tr><th class="c">容量</th><th class="c">0.7 MW</th><th class="c">3 MW</th><th class="c">10 MW</th><th class="c">15 MW</th><th class="c">18 MW</th></tr>
+    <tr><td class="c"><b>直径 <var>D</var></b></td><td class="c y">56.4 m</td><td class="c y">116.7 m</td><td class="c y">213.1 m</td><td class="c y">261.0 m</td><td class="c y">286.0 m</td></tr>
+  </table>
+
+  <div class="warn"><span class="lbl">2つの落とし穴</span>
+    <b>① <var>v</var><sup>3</sup> であって <var>v</var> ではない。</b><var>v</var>=10 なら 1000。ここを立方し忘れるのが最頻出の事故。<br>
+    <b>② 効率は2つ掛ける。</b>風車の効率と、増速機＋発電機の効率。片方だけだと答えが √2 倍ずれる。
+  </div>
+  <div class="tip"><span class="lbl">最後に1行書く</span>
+    <b><var>D</var> ∝ √<var>P</var> なので、容量を4倍にしても直径は2倍にしかならない。</b>この問題が本当に聞いているのはこの関係。
+  </div>
+</section>
+
+
+<!-- ============ ④ ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ④</span><span class="pt">電線荷重とたるみ</span></div>
+  <p class="pe">Wind load, conductor load, resultant load and sag of an overhead line.</p>
+  <div class="tags"><span class="tag on">2024定期 問4</span><span class="tag on">2025定期 問3</span><span class="tag on">2026中間 問7</span><span class="tag pred">2026定期 ほぼ確実</span><span class="tag">5点</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-3（満点5点）</span>
+    電線支持点に高低差がない<b>径間200[m]</b>の特別高圧架空電線路において，<b>直径10[mm]</b>，<b>自重0.23[kg/m]</b>の鋼心アルミより線の周囲に<b>厚さ10[mm]</b>，<b>比重0.9</b>の氷雪が付着した。これに垂直投影面積1[m²]あたり<b>10[kg]</b>の風圧が作用するときの1[m]あたりの<b>風圧荷重及び電線荷重</b>を求めよ。また，この架空電線の<b>たるみ</b>を求めよ。ただし，電線の<b>引張荷重を19.4[kN]</b>，<b>安全率を2.5</b>とする。
+  </div>
+  <p class="tr">On an EHV overhead line with a 200 m span and no height difference between supports, ice of 10 mm thickness and specific gravity 0.9 has formed around an ACSR conductor of 10 mm diameter weighing 0.23 kg/m. A wind pressure of 10 kg per m² of vertical projected area acts on it. Find the wind load and the conductor load per metre, and the sag of the line. Take the conductor tensile load as 19.4 kN and the safety factor as 2.5.</p>
+  <div class="src"><span class="who">2026年度 中間試験 三-7（満点5点） — 数値と要求が変更されている</span>
+    …<b>径間120[m]</b>…<b>直径10[mm]</b>，<b>自重0.7[kg/m]</b>の<b>硬銅線</b>の周囲に<b>厚さ7[mm]</b>，比重0.9の氷雪が付着した。これに垂直投影面積1[m²]あたり<b>20[kg]</b>の風圧が作用するときの1[m]あたりの<b>風圧荷重・電線荷重・合成荷重及び断面力図を求め・描けよ</b>。…<b>引張荷重を27.8[kN]</b>，<b>安全率を2.2</b>とする。
+  </div>
+
+  <h3 class="st">解法 — 5ステップ。全部書くこと（採点はステップごと）</h3>
+  <ol class="steps">
+    <li><b>氷雪荷重 <var>W</var><sub>i</sub>（鉛直）</b>
+      <p class="txt" style="margin-top:2px">氷雪は直径 <var>d</var> の電線の周りに厚さ <var>t</var> のドーナツ状に付く。</p>
+      <div class="eq">
+        <div class="r">
+          <var>A</var><sub>i</sub><span class="op">=</span>
+          <span class="fr"><span><var>π</var></span><span>4</span></span>
+          <span style="font-size:1.4em">[</span>(<var>d</var>+2<var>t</var>)<sup>2</sup><span class="op">−</span><var>d</var><sup>2</sup><span style="font-size:1.4em">]</span>
+          <span class="op">=</span><var>π</var> <var>t</var> (<var>d</var>+<var>t</var>)
+        </div>
+        <div class="r"><var>W</var><sub>i</sub><span class="op">=</span><var>A</var><sub>i</sub><span class="op">×</span><var>ρ</var><sub class="jpv">氷</sub><span class="u">比重0.9 → 900 kg/m³</span></div>
+      </div>
+      <p class="txt" style="font-size:13px;color:var(--ink-2)">右辺の <var>π</var><var>t</var>(<var>d</var>+<var>t</var>) は必ず覚える。2つの直径を二乗するより圧倒的に速い。</p>
+    </li>
+    <li><b>風圧荷重 <var>W</var><sub>w</sub>（水平）</b>
+      <p class="txt" style="margin-top:2px">風は<b>氷雪込みの外径</b>に当たる。裸電線の直径ではない。</p>
+      <div class="eq"><div class="r"><var>W</var><sub>w</sub><span class="op">=</span><var>p</var><span class="op">×</span>(<var>d</var>+2<var>t</var>)</div></div>
+    </li>
+    <li><b>鉛直荷重の合計（＝電線荷重）</b>
+      <div class="eq"><div class="r"><var>W</var><sub>v</sub><span class="op">=</span><var>W</var><sub>c</sub><span class="op">+</span><var>W</var><sub>i</sub></div></div>
+    </li>
+    <li><b>合成荷重</b> — 忘れると <span style="color:var(--shu);font-weight:700">−2点</span>
+      <p class="txt" style="margin-top:2px">鉛直と水平は直交するので三平方の定理で合成する。</p>
+      <div class="eq box">
+        <div class="r">
+          <var>W</var><span class="op">=</span>
+          <span class="rt t2"><i>√</i><span>(<var>W</var><sub>c</sub>+<var>W</var><sub>i</sub>)<sup>2</sup><span class="op">+</span><var>W</var><sub>w</sub><sup>2</sup></span></span>
+        </div>
+      </div>
+    </li>
+    <li><b>水平張力とたるみ</b>
+      <div class="eq box">
+        <div class="r"><var>T</var><span class="op">=</span>
+          <span class="fr"><span class="jpv">引張荷重</span><span class="jpv">安全率</span></span>
+          <span class="op">,</span>
+          <var>D</var><span class="op">=</span>
+          <span class="fr"><span><var>W</var> <var>S</var><sup>2</sup></span><span>8<var>T</var></span></span>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="st">解答 — 2025年度定期（教員 ○ 確認済み）</h3>
+  <div class="eq">
+    <div class="r"><var>A</var><sub>i</sub><span class="op">=</span><var>π</var><span class="op">×</span>10<span class="op">×</span>(10+10)<span class="op">=</span>628.3<span class="u">mm²</span></div>
+    <div class="r"><var>W</var><sub>i</sub><span class="op">=</span>6.283×10<sup>−4</sup><span class="op">×</span>900<span class="op">=</span>0.5655<span class="u">kg/m</span></div>
+    <div class="r"><var>W</var><sub>w</sub><span class="op">=</span>10<span class="op">×</span>0.030<span class="op">=</span>0.300<span class="u">kg/m</span></div>
+    <div class="r"><var>W</var><sub>v</sub><span class="op">=</span>0.23<span class="op">+</span>0.5655<span class="op">=</span>0.7955<span class="u">kg/m</span></div>
+    <div class="r"><var>W</var><span class="op">=</span>
+      <span class="rt"><i>√</i><span>0.7955<sup>2</sup> + 0.300<sup>2</sup></span></span>
+      <span class="op">=</span>
+      <span class="rt"><i>√</i><span>0.7228</span></span>
+      <span class="op">=</span>0.8502<span class="u">kg/m</span></div>
+    <div class="r"><var>T</var><span class="op">=</span>
+      <span class="fr"><span>19.4</span><span>2.5</span></span>
+      <span class="op">=</span>7.76<span class="u">kN</span></div>
+    <div class="r"><var>D</var><span class="op">=</span>
+      <span class="fr"><span>0.8502 × 9.8 × 200<sup>2</sup></span><span>8 × 7760</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>333,280</span><span>62,080</span></span>
+      <span class="op">=</span><span class="ans">5.37 m</span></div>
+  </div>
+
+  <div class="warn"><span class="lbl">単位の罠 — 9.8 倍ずれる</span>
+    <var>W</var> は <b>kg/m</b> で出るが <var>T</var> は <b>N</b>。どちらかに揃えないといけない。
+    <div class="r" style="font-size:15px;margin-top:11px">
+      <var>D</var><span class="op">=</span>
+      <span class="fr"><span><var>W</var><span class="u" style="margin:0 0 0 .2em">[kg/m]</span> × 9.8 × <var>S</var><sup>2</sup></span><span>8 <var>T</var><span class="u" style="margin:0 0 0 .2em">[N]</span></span></span>
+      <span class="op" style="margin:0 1.2em"><span class="jpv">または</span></span>
+      <var>D</var><span class="op">=</span>
+      <span class="fr"><span><var>W</var><span class="u" style="margin:0 0 0 .2em">[kg/m]</span> × <var>S</var><sup>2</sup></span><span>8 <var>T</var><span class="u" style="margin:0 0 0 .2em">[kgf]</span></span></span>
+    </div>
+    <p class="txt" style="margin-bottom:0;font-size:13px">2025年度に <var>W</var><sub>v</sub>=0.7955 のまま（合成せずに）計算した答案は <b>5.02 m</b> となり −2点、さらにパターン⑤に持ち越して −3点だった。</p>
+  </div>
+
+  <h3 class="st">三年分の数値比較</h3>
+  <table class="t">
+    <tr><th>項目</th><th class="c">2024 定期</th><th class="c">2025 定期</th><th class="c">2026 中間</th></tr>
+    <tr><td>径間 <var>S</var></td><td class="c">200 m</td><td class="c">200 m</td><td class="c">120 m</td></tr>
+    <tr><td>電線</td><td class="c">鋼心アルミ 0.23 kg/m</td><td class="c">鋼心アルミ 0.23 kg/m</td><td class="c">硬銅線 0.7 kg/m</td></tr>
+    <tr><td>直径 <var>d</var> / 氷雪厚 <var>t</var></td><td class="c">10 / 10 mm</td><td class="c">10 / 10 mm</td><td class="c">10 / 7 mm</td></tr>
+    <tr><td>風圧 <var>p</var></td><td class="c">30 kg/m²</td><td class="c">10 kg/m²</td><td class="c">20 kg/m²</td></tr>
+    <tr><td>引張荷重 / 安全率</td><td class="c">19.4 kN / 2.5</td><td class="c">19.4 kN / 2.5</td><td class="c">27.8 kN / 2.2</td></tr>
+    <tr><td><b>合成荷重 <var>W</var></b></td><td class="c">1.201 kg/m</td><td class="c y">0.850 kg/m</td><td class="c">1.142 kg/m</td></tr>
+    <tr><td><b>たるみ <var>D</var></b></td><td class="c">7.58 m</td><td class="c y">5.37 m</td><td class="c">1.59 m</td></tr>
+  </table>
+  <p class="txt" style="font-size:12.5px;color:var(--ink-3)">2025年度の値は教員が ○ をつけた答案で確認済み。2024・2026中間の値はこちらの計算。</p>
+
+  <h3 class="st">断面力図（2026年度中間で追加）</h3>
+  <p class="txt">直角三角形を1つ描いて3つの大きさを書き込むだけ。定期でも要求される可能性がある。</p>
+  <div class="diagram">        W_w = 0.300 kg/m（風圧・水平）
+      ────────────────▶
+      │ ╲
+      │   ╲     W = 0.850 kg/m（合成荷重）
+W_v = │     ╲
+0.7955│       ╲
+kg/m  ▼         ◣
+（自重＋氷雪・鉛直）</div>
+</section>
+
+
+<!-- ============ ⑤ ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ⑤</span><span class="pt">電線の実長と温度変化</span></div>
+  <p class="pe">Actual conductor length, and how sag changes with air temperature.</p>
+  <div class="tags"><span class="tag on">2024定期 問5</span><span class="tag on">2025定期 問4</span><span class="tag on">2026中間 問8</span><span class="tag pred">2026定期 ほぼ確実</span><span class="tag">5点</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-4（満点5点）</span>
+    以上の問題の結果を用い，<b>電線の実長</b>を計算せよ。更に，<b>大気温度が20[℃]降下した場合</b>，その線路の<b>たるみはどのような変化があるか</b>を求めよ。ただし，電線の<b>線膨張係数は1[℃]につき1.7×10<sup>−5</sup></b>とする。張力による電線の伸縮を無視するものとする。
+  </div>
+  <p class="tr">Using the results of the previous question, calculate the actual length of the conductor. Further, determine how the sag of the line changes if the air temperature falls by 20 °C. Take the coefficient of linear expansion as 1.7×10⁻⁵ per °C, and neglect any stretching of the conductor due to tension.</p>
+  <div class="src"><span class="who">2026年度 中間試験 三-8（満点5点） — 上昇と低下の両方を聞かれた</span>
+    …更に，<b>大気温度が20[℃]上昇と低下した場合</b>，その線路のたるみは<b>それぞれどのような変化及び電線がどうなるか</b>を求め・<b>分析せよ</b>。
+  </div>
+
+  <h3 class="st">実長</h3>
+  <p class="txt">電線はカテナリー（懸垂線）を描くが、放物線で近似する：</p>
+  <div class="eq box">
+    <div class="r"><var>L</var><span class="op">=</span><var>S</var><span class="op">+</span>
+      <span class="fr"><span>8<var>D</var><sup>2</sup></span><span>3<var>S</var></span></span>
+    </div>
+  </div>
+  <div class="eq">
+    <div class="r"><var>L</var><span class="op">=</span>200<span class="op">+</span>
+      <span class="fr"><span>8 × 5.37<sup>2</sup></span><span>3 × 200</span></span>
+      <span class="op">=</span>200<span class="op">+</span>
+      <span class="fr"><span>230.6</span><span>600</span></span>
+      <span class="op">=</span><span class="ans">200.384 m</span></div>
+  </div>
+  <p class="txt" style="font-size:13px;color:var(--ink-2)">補正はわずか <b>38 cm</b>（200 m に対して）。<var>L</var> が <var>S</var> と大きく違ったら桁を間違えている。</p>
+
+  <h3 class="st">温度変化後のたるみ — 暗記せず導く</h3>
+  <p class="txt">熱膨張で<b>長さ</b>が変わり、その長さの変化が<b>たるみ</b>に現れる。式は2本だけ：</p>
+  <div class="eq">
+    <div class="r"><var>L</var><span class="op">=</span><var>S</var><span class="op">+</span>
+      <span class="fr"><span>8<var>D</var><sup>2</sup></span><span>3<var>S</var></span></span>
+      <span class="op" style="margin:0 1.5em"><span class="jpv">および</span></span>
+      Δ<var>L</var><span class="op">=</span><var>L</var> <var>α</var> Δ<var>t</var><span class="op">≈</span><var>S</var> <var>α</var> Δ<var>t</var>
+    </div>
+  </div>
+  <p class="txt">長さの増分と、たるみ項の増分を等号で結ぶ：</p>
+  <div class="eq">
+    <div class="r">
+      <span class="fr"><span>8<var>D</var>′<sup>2</sup></span><span>3<var>S</var></span></span>
+      <span class="op">−</span>
+      <span class="fr"><span>8<var>D</var><sup>2</sup></span><span>3<var>S</var></span></span>
+      <span class="op">=</span><var>S</var> <var>α</var> Δ<var>t</var>
+      <span class="op" style="margin:0 1em">⟹</span>
+      <var>D</var>′<sup>2</sup><span class="op">−</span><var>D</var><sup>2</sup><span class="op">=</span>
+      <span class="fr"><span>3<var>S</var><sup>2</sup></span><span>8</span></span>
+      <var>α</var> Δ<var>t</var>
+    </div>
+  </div>
+  <div class="eq box"><span class="lbl">これ1本で出る（2段階に分けなくていい）</span>
+    <div class="r">
+      <var>D</var>′<span class="op">=</span>
+      <span class="rt t2"><i>√</i><span><var>D</var><sup>2</sup><span class="op">+</span>
+        <span class="fr"><span>3</span><span>8</span></span>
+        <var>α</var> Δ<var>t</var> <var>S</var><sup>2</sup></span></span>
+      <span class="u" style="margin-left:1.2em">Δ<var>t</var>：上昇 +　／　下降 −</span>
+    </div>
+  </div>
+
+  <h3 class="st">解答 — 2025年度定期（Δ<var>t</var> = −20 ℃, <var>α</var> = 1.7×10<sup>−5</sup>）</h3>
+  <div class="eq">
+    <div class="r">
+      <span class="fr"><span>3</span><span>8</span></span>
+      <span class="op">×</span>1.7×10<sup>−5</sup><span class="op">×</span>(−20)<span class="op">×</span>200<sup>2</sup>
+      <span class="op">=</span>0.375<span class="op">×</span>1.7×10<sup>−5</sup><span class="op">×</span>(−800,000)<span class="op">=</span>−5.10
+    </div>
+    <div class="r">
+      <var>D</var>′<span class="op">=</span>
+      <span class="rt"><i>√</i><span>5.37<sup>2</sup> − 5.10</span></span>
+      <span class="op">=</span>
+      <span class="rt"><i>√</i><span>23.73</span></span>
+      <span class="op">=</span><span class="ans">4.87 m</span>
+    </div>
+  </div>
+
+  <h3 class="st">解答 — 2026年度中間（<var>D</var> = 1.59 m, <var>S</var> = 120 m, ±20 ℃）</h3>
+  <div class="eq">
+    <div class="r">
+      <span class="fr"><span>3</span><span>8</span></span>
+      <span class="op">×</span>1.7×10<sup>−5</sup><span class="op">×</span>20<span class="op">×</span>120<sup>2</sup><span class="op">=</span>1.836
+    </div>
+    <div class="r"><var>L</var><span class="op">=</span>120<span class="op">+</span>
+      <span class="fr"><span>8 × 1.59<sup>2</sup></span><span>360</span></span>
+      <span class="op">=</span><span class="ans">120.06 m</span></div>
+    <div class="r"><var>D</var>′<sub class="jpv">上昇</sub><span class="op">=</span>
+      <span class="rt"><i>√</i><span>2.542 + 1.836</span></span>
+      <span class="op">=</span><span class="ans">2.09 m</span>
+      <span class="op" style="margin:0 1.5em"></span>
+      <var>D</var>′<sub class="jpv">低下</sub><span class="op">=</span>
+      <span class="rt"><i>√</i><span>2.542 − 1.836</span></span>
+      <span class="op">=</span><span class="ans">0.84 m</span></div>
+  </div>
+
+  <div class="tip"><span class="lbl">ここが配点の本体 — 必ず書く分析</span>
+    設問は「どのような変化があるか」「電線がどうなるか」を<b>分析せよ</b>と言っている。数値だけでは満点にならない。
+    <table class="t" style="margin-bottom:0">
+      <tr><th></th><th>電線</th><th>たるみ</th><th>張力</th><th>リスク</th></tr>
+      <tr><td><b>温度上昇</b></td><td>伸びる</td><td><b>増大</b></td><td>減少</td><td>地上高不足・他物への接近</td></tr>
+      <tr><td><b>温度低下</b></td><td>縮む</td><td><b>減少</b></td><td><b>増加</b></td><td>断線・支持物（鉄塔）への荷重増</td></tr>
+    </table>
+  </div>
+
+  <div class="note"><span class="lbl">2024年度だけ係数が違う</span>
+    2024年度は <b><var>α</var> = 1.89×10<sup>−6</sup></b>、Δ<var>t</var> = −30 ℃ となっていた。実際の鋼心アルミより線は 1.9×10<sup>−5</sup> 程度なので、これは<b>出題側の桁ミスの可能性が高い</b>。
+    その値で計算すると <var>D</var> = 7.58 → <var>D</var>′ = 7.53 m と、ほとんど変化しない。<b>与えられた数字をそのまま使えばいい</b>が、「変化が小さい」と気づいたら係数を確認すること。
+  </div>
+</section>
+
+
+<!-- ============ ⑥ ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ⑥</span><span class="pt">三相短絡電流（単位法・p.u.法）</span></div>
+  <p class="pe">Three-phase short-circuit current by the per-unit method.</p>
+  <div class="tags"><span class="tag on">2024定期 問6（5点）</span><span class="tag on">2025定期 問5（10点）</span><span class="tag pred">2026定期 ほぼ確実</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-5（満点10点）</span>
+    下記の図に示す送電系統の <b>F点にて三相短絡</b>が発生した。F点の<b>短絡電流（P.U.値とアンペア値両方）</b>を計算せよ。ただし，<b>基準容量は500[MVA]</b>，基準送電電圧は以下のよう，F点の故障前における電圧は <b>1p.u.</b> とする。<b>インピーダンス回路も明記せよ。</b>
+  </div>
+  <p class="tr">A three-phase short circuit has occurred at point F in the transmission system shown below. Calculate the short-circuit current at F, giving both the per-unit value and the value in amperes. Take the base capacity as 500 MVA, base transmission voltages as shown, and the pre-fault voltage at F as 1 p.u. Also draw the impedance circuit.</p>
+
+  <div class="diagram">基準電圧 V_B1=18kV  │  基準電圧 V_B2=275kV  │  基準電圧 V_B3=66kV
+                                                            ⚡F
+ ┌───┐  S    ╫╫        ▬▬▬▬▬        ╫╫      R  受電電力 200MW+j50Mvar
+ │ G ├───────╫╫────────────────────────╫╫─────●  受電端電圧 66kV
+ └───┘       ╫╫                        ╫╫
+ 発電機     昇圧変圧器      送電線     降圧変圧器
+ 18kV       18kV/275kV     275kV       275kV/66kV
+ 500MVA     650MVA         j50 Ω毎相   700MVA
+ j0.26      j8%                        j12%
+ 自己容量ベース 自己容量ベース          自己容量ベース</div>
+
+  <h3 class="st">基準量の3本</h3>
+  <div class="eq box">
+    <div class="r">
+      <var>I</var><sub>B</sub><span class="op">=</span>
+      <span class="fr"><span><var>S</var><sub>B</sub></span><span><span class="rt"><i>√</i><span>3</span></span> <var>V</var><sub>B</sub></span></span>
+      <span class="op" style="margin:0 1.8em"></span>
+      <var>Z</var><sub>B</sub><span class="op">=</span>
+      <span class="fr"><span><var>V</var><sub>B</sub><sup>2</sup></span><span><var>S</var><sub>B</sub></span></span>
+    </div>
+  </div>
+  <p class="txt"><var>V</var><sub>B</sub> は変圧器のたびに変わるが、<b><var>S</var><sub>B</sub> は系統のどこでも同じ</b>。これが単位法の本質。</p>
+
+  <h3 class="st">基準の載せ替え（最頻出のミス箇所）</h3>
+  <p class="txt">銘板の %Z は<b>その機器自身の容量</b>を基準にしている。共通基準に直さないと足せない。</p>
+  <div class="eq box">
+    <div class="r">
+      <var>Z</var><sub>p.u.</sub><sup class="jpv">new</sup><span class="op">=</span>
+      <var>Z</var><sub>p.u.</sub><sup class="jpv">old</sup><span class="op">×</span>
+      <span class="fr"><span><var>S</var><sub>B</sub><sup class="jpv">new</sup></span><span><var>S</var><sub>B</sub><sup class="jpv">old</sup></span></span>
+      <span class="op">×</span>
+      <span style="font-size:1.5em">(</span>
+      <span class="fr"><span><var>V</var><sub>B</sub><sup class="jpv">old</sup></span><span><var>V</var><sub>B</sub><sup class="jpv">new</sup></span></span>
+      <span style="font-size:1.5em">)</span><sup>2</sup>
+    </div>
+  </div>
+  <p class="txt">この試験では基準電圧が変圧器の巻数比どおりに選ばれているので<b>電圧の項は必ず 1</b>。実際に使うのは容量比だけ：</p>
+  <div class="eq">
+    <div class="r">
+      <var>Z</var><sup class="jpv">new</sup><span class="op">=</span><var>Z</var><sup class="jpv">self</sup><span class="op">×</span>
+      <span class="fr"><span><var>S</var><sub>B</sub></span><span><var>S</var><sub class="jpv">self</sub></span></span>
+      <span class="op" style="margin:0 2em"></span>
+      <span class="jpv">Ω で与えられたら：</span>
+      <var>Z</var><sub>p.u.</sub><span class="op">=</span>
+      <span class="fr"><span><var>Z</var><span class="u" style="margin:0 0 0 .2em">[Ω]</span> × <var>S</var><sub>B</sub></span><span><var>V</var><sub>B</sub><sup>2</sup></span></span>
+    </div>
+  </div>
+
+  <h3 class="st">解答 — 2025年度定期（教員 ○ 確認済み）</h3>
+  <table class="t">
+    <tr><th>機器</th><th>与件</th><th>換算</th><th class="c">p.u.</th></tr>
+    <tr><td>発電機</td><td>j0.26（500MVA 自己）</td><td>0.26 × 500⁄500</td><td class="c y">j0.260</td></tr>
+    <tr><td>昇圧変圧器</td><td>j8%（650MVA 自己）</td><td>0.08 × 500⁄650</td><td class="c y">j0.062</td></tr>
+    <tr><td>送電線</td><td>j50 Ω/相（275kV）</td><td>50 × 500×10⁶ ⁄ (275×10³)²</td><td class="c y">j0.330</td></tr>
+    <tr><td>降圧変圧器</td><td>j12%（700MVA 自己）</td><td>0.12 × 500⁄700</td><td class="c y">j0.086</td></tr>
+  </table>
+  <p class="txt">F点までは全部<b>直列</b>なので、そのまま足す：</p>
+  <div class="eq">
+    <div class="r"><var>Z</var><sub class="jpv">合計</sub><span class="op">=</span><var>j</var>(0.260<span class="op">+</span>0.062<span class="op">+</span>0.330<span class="op">+</span>0.086)<span class="op">=</span><var>j</var>0.738</div>
+    <div class="r"><var>I</var><sub>s</sub><span class="op">=</span>
+      <span class="fr"><span><var>E</var></span><span><var>Z</var><sub class="jpv">合計</sub></span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>1.0</span><span>0.738</span></span>
+      <span class="op">=</span><span class="ans">1.355 p.u.</span></div>
+    <div class="r"><var>I</var><sub>B</sub><span class="op">=</span>
+      <span class="fr"><span>500×10<sup>6</sup></span><span><span class="rt"><i>√</i><span>3</span></span> × 66×10<sup>3</sup></span></span>
+      <span class="op">=</span>4374<span class="u">A</span></div>
+    <div class="r"><var>I</var><sub>s</sub><span class="op">=</span>1.355<span class="op">×</span>4374<span class="op">=</span><span class="ans">5926 A</span></div>
+  </div>
+
+  <h3 class="st">解答 — 2024年度定期（昇圧350MVA / 降圧300MVA / 送電線 j80Ω）</h3>
+  <div class="eq">
+    <div class="r"><var>Z</var><span class="op">=</span>0.26<span class="op">+</span>0.08<span class="op">×</span>
+      <span class="fr"><span>500</span><span>350</span></span>
+      <span class="op">+</span>
+      <span class="fr"><span>80</span><span>151.25</span></span>
+      <span class="op">+</span>0.12<span class="op">×</span>
+      <span class="fr"><span>500</span><span>300</span></span>
+      <span class="op">=</span>1.103</div>
+    <div class="r"><var>I</var><sub>s</sub><span class="op">=</span>
+      <span class="fr"><span>1.0</span><span>1.103</span></span>
+      <span class="op">=</span><span class="ans">0.907 p.u.</span>
+      <span class="op" style="margin:0 1.5em"></span>
+      <var>I</var><sub>s</sub><span class="op">=</span>0.907<span class="op">×</span>4374<span class="op">=</span><span class="ans">3965 A</span></div>
+  </div>
+  <p class="txt" style="font-size:12.5px;color:var(--ink-3)"><var>Z</var><sub>B</sub> = 275² ⁄ 500 = 151.25 Ω。2024年度の値はこちらの計算（採点済み答案なし）。</p>
+
+  <div class="warn"><span class="lbl">3つの注意</span>
+    <b>①</b> アンペアに戻すときの <var>I</var><sub>B</sub> は<b>F点の電圧階級</b>で計算する（この問題では 66 kV。18 でも 275 でもない）。<br>
+    <b>②</b> 「<b>インピーダンス回路も明記せよ</b>」が設問文にある＝作図が配点対象。<span style="font-family:var(--mono)">G → Z₁ → Z₂ → Z₃ → Z₄ → F</span> の直列一本図を必ず添える。<br>
+    <b>③</b> 受電電力 200MW+j50Mvar は<b>ダミー</b>。短絡計算には使わない。
+  </div>
+</section>
+
+
+<!-- ============ ⑦ ============ -->
+<section class="pat">
+  <div class="pat-head"><span class="pn">パターン ⑦</span><span class="pt">一線地絡電流（対称座標法）</span></div>
+  <p class="pe">Single-line-to-ground fault current by the method of symmetrical components.</p>
+  <div class="tags"><span class="tag on">2024定期 問7（10点）</span><span class="tag on">2025定期 問6（10点）</span><span class="tag pred">2026定期 ほぼ確実</span></div>
+
+  <h3 class="st">出題文</h3>
+  <div class="src"><span class="who">2025年度 定期試験 三-6（満点10点）</span>
+    下記の(a)図に示す送電系統の <b>F点にて一線地絡</b>が発生した。ただし，図中のリアクタンス値は <b>p.u.法</b>で表示しており，<b>基準容量は1000[MVA]</b>，<b>基準送電電圧は500[kV]</b>とする。機器・線路の抵抗分・静電容量は無視し，F点の故障前における電圧は 1p.u. とする。<b>対称分回路も明記せよ。</b><br>
+    &emsp;(1) <b>対称座標法による3つの回路を示した上で</b>，地絡電流 Is を p.u.値と電流値で求めよ。<br>
+    &emsp;(2) 短絡点 F を(b)図のように移動した場合の短絡電流を計算せよ。
+  </div>
+  <p class="tr">A single-line-to-ground fault has occurred at point F in system (a). The reactance values in the figure are per-unit; take base capacity 1000 MVA and base transmission voltage 500 kV. Neglect the resistance and capacitance of equipment and lines, and take the pre-fault voltage at F as 1 p.u. Also draw the sequence networks. (1) After showing the three sequence networks, find the ground-fault current Is in per-unit and in amperes. (2) Calculate the fault current when F is moved as in figure (b).</p>
+
+  <div class="diagram">(a) F は送電線の送電端側          (b) F は送電線の受電端側
+        ⚡F                                          ⚡F
+ ┌─┐  ╫╫ │  ▬▬▬▬  ╫╫  ═══           ┌─┐  ╫╫   ▬▬▬▬ │ ╫╫  ═══
+ │G├──╫╫─┴──────────╫╫──背後         │G├──╫╫──────────┴─╫╫──背後
+ └─┘  ╫╫            ╫╫              └─┘  ╫╫             ╫╫
+
+ 発電機      x₁=x₂=0.2   x₀=0.08
+ 昇圧変圧器  x_ts=0.1     Δ-Y直接接地
+ 送電線      x₁=x₂=0.3   x₀=1.1
+ 降圧変圧器  x_tr=0.1     Y直接接地-Δ
+ 背後系統    x₁=x₂=0.1   x₀=0.04</div>
+
+  <h3 class="st">故障の種類と回路のつなぎ方</h3>
+  <table class="t">
+    <tr><th>故障</th><th>3回路の接続</th><th class="c">電流</th></tr>
+    <tr><td>三相短絡</td><td>正相のみ</td><td class="c"><var>I</var> = <var>E</var> ⁄ <var>Z</var><sub>1</sub></td></tr>
+    <tr class="hi"><td><b>一線地絡</b></td><td>正相・逆相・零相を<b>直列</b></td><td class="c"><var>I</var><sub>g</sub> = 3<var>E</var> ⁄ (<var>Z</var><sub>1</sub>+<var>Z</var><sub>2</sub>+<var>Z</var><sub>0</sub>)</td></tr>
+    <tr><td>二線短絡</td><td>正相・逆相を直列</td><td class="c"><var>I</var> = √3 <var>E</var> ⁄ (<var>Z</var><sub>1</sub>+<var>Z</var><sub>2</sub>)</td></tr>
+  </table>
+  <div class="eq box">
+    <div class="r">
+      <var>I</var><sub>1</sub><span class="op">=</span><var>I</var><sub>2</sub><span class="op">=</span><var>I</var><sub>0</sub><span class="op">=</span>
+      <span class="fr"><span><var>E</var></span><span><var>Z</var><sub>1</sub>+<var>Z</var><sub>2</sub>+<var>Z</var><sub>0</sub></span></span>
+      <span class="op" style="margin:0 1.5em"></span>
+      <var>I</var><sub>g</sub><span class="op">=</span>3<var>I</var><sub>0</sub><span class="op">=</span>
+      <span class="fr"><span>3<var>E</var></span><span><var>Z</var><sub>1</sub>+<var>Z</var><sub>2</sub>+<var>Z</var><sub>0</sub></span></span>
+      <span class="u" style="margin-left:1.2em"><var>E</var> = 1.0 p.u.</span>
+    </div>
+  </div>
+  <p class="txt">係数 <b>3</b> がこの問題の本質。地絡電流は3つの同じ大きさの対称分電流の和だから 3<var>I</var><sub>0</sub> になる。</p>
+
+  <h3 class="st">各回路の組み立て — ここで点が決まる</h3>
+  <p class="txt">各相別に、<b>F点から左</b>と<b>F点から右</b>を別々にたどって合成し、最後に<b>並列</b>にする。</p>
+  <ol class="steps">
+    <li><b>正相 <var>Z</var><sub>1</sub></b>　経路上の全機器のリアクタンスをそのまま使う。</li>
+    <li><b>逆相 <var>Z</var><sub>2</sub></b>　静止機器（変圧器・線路）は正相と同じ。発電機は <var>x</var><sub>2</sub> が別記されていればそれを使う。この試験では等しいので <var>Z</var><sub>2</sub> = <var>Z</var><sub>1</sub>。</li>
+    <li><b>零相 <var>Z</var><sub>0</sub></b>　<b>Δ巻線で零相回路が切れる。</b>零相電流はΔの中を還流し、外には出られない。
+      <div class="tip" style="margin:10px 0 0"><span class="lbl">この1行が10点を分ける</span>
+        Δ-Y直接接地の変圧器では、<b>Y側から見て変圧器のリアクタンスまでで行き止まり</b>。<br>
+        つまり<b>発電機の <var>x</var><sub>0</sub>=0.08 と背後系統の <var>x</var><sub>0</sub>=0.04 は図に描かれているが計算には入らない。</b>
+        零相回路図では宙ぶらりんの枝として描いておくと「わかっている」ことが伝わる。
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="st">解答 (a) — F は送電線の送電端側（教員 ○ 確認済み）</h3>
+  <div class="eq">
+    <div class="r"><var>Z</var><sub>1</sub><span class="op">=</span>
+      <span class="fr"><span>(0.2+0.1) × (0.3+0.1+0.1)</span><span>0.3 + 0.5</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>0.15</span><span>0.8</span></span>
+      <span class="op">=</span><var>j</var>0.1875</div>
+    <div class="r"><var>Z</var><sub>2</sub><span class="op">=</span><var>j</var>0.1875<span class="u">（正相と同じ）</span></div>
+    <div class="r"><var>Z</var><sub>0</sub><span class="op">=</span>
+      <span class="fr"><span>0.1 × (1.1+0.1)</span><span>0.1 + 1.2</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>0.12</span><span>1.3</span></span>
+      <span class="op">=</span><var>j</var>0.0923</div>
+    <div class="r"><var>Z</var><sub>1</sub><span class="op">+</span><var>Z</var><sub>2</sub><span class="op">+</span><var>Z</var><sub>0</sub><span class="op">=</span>0.4673</div>
+    <div class="r"><var>I</var><sub>g</sub><span class="op">=</span>
+      <span class="fr"><span>3</span><span>0.4673</span></span>
+      <span class="op">=</span><span class="ans">6.42 p.u.</span></div>
+    <div class="r"><var>I</var><sub>B</sub><span class="op">=</span>
+      <span class="fr"><span>1000×10<sup>6</sup></span><span><span class="rt"><i>√</i><span>3</span></span> × 500×10<sup>3</sup></span></span>
+      <span class="op">=</span>1154.7<span class="u">A</span></div>
+    <div class="r"><var>I</var><sub>g</sub><span class="op">=</span>6.42<span class="op">×</span>1154.7<span class="op">=</span><span class="ans">7413 A</span></div>
+  </div>
+  <p class="txt" style="font-size:13px;color:var(--ink-2)">零相の左側が <b>0.1 だけ</b>（昇圧変圧器）になっているのがポイント。発電機の 0.08 はΔで切れている。</p>
+
+  <h3 class="st">解答 (b) — F は送電線の受電端側</h3>
+  <p class="txt">分割点が動くだけ。送電線の 0.3 が右から<b>左</b>に移る：</p>
+  <div class="eq">
+    <div class="r"><var>Z</var><sub>1</sub><span class="op">=</span><var>Z</var><sub>2</sub><span class="op">=</span>
+      <span class="fr"><span>(0.2+0.1+0.3) × (0.1+0.1)</span><span>0.6 + 0.2</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>0.12</span><span>0.8</span></span>
+      <span class="op">=</span><var>j</var>0.15</div>
+    <div class="r"><var>Z</var><sub>0</sub><span class="op">=</span>
+      <span class="fr"><span>(0.1+1.1) × 0.1</span><span>1.2 + 0.1</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>0.12</span><span>1.3</span></span>
+      <span class="op">=</span><var>j</var>0.0923</div>
+    <div class="r"><var>Z</var><sub class="jpv">合計</sub><span class="op">=</span>0.3923
+      <span class="op" style="margin:0 1.2em"></span>
+      <var>I</var><sub>g</sub><span class="op">=</span>
+      <span class="fr"><span>3</span><span>0.3923</span></span>
+      <span class="op">=</span><span class="ans">7.65 p.u.</span>
+      <span class="op" style="margin:0 1.2em"></span>
+      <span class="ans">8833 A</span></div>
+  </div>
+  <div class="tip"><span class="lbl">最後に1行</span>
+    <b>故障点が強い背後系統に近づくほど、地絡電流は大きくなる。</b>(a) 7413 A → (b) 8833 A。この一言を添えると分析点が拾える。
+  </div>
+  <div class="warn"><span class="lbl">配点の半分は作図</span>
+    「<b>対称分回路も明記せよ</b>」「<b>3つの回路を示した上で</b>」と設問に書いてある。<b>正相・逆相・零相の3つの回路図を必ず描く。</b>
+    数値だけ合っていても図がないと大きく減点される。
+  </div>
+</section>
+
+
+<!-- ============ ⑧ ============ -->
+<section class="pat opt">
+  <div class="pat-head"><span class="pn">パターン ⑧</span><span class="pt">中間試験由来のサブパターン</span></div>
+  <p class="pe">Carnot efficiency, coal consumption, and turbine efficiency.</p>
+  <div class="tags"><span class="tag">2024定期 なし</span><span class="tag">2025定期 なし</span><span class="tag on">2026中間 問3・4・5</span><span class="tag pred">2026定期 中</span></div>
+  <p class="txt">2024・2025年度の定期には出ていないが、2026年度中間で3問も出た。準備コストが低いので押さえておく。</p>
+
+  <h3 class="st">カルノー熱効率</h3>
+  <div class="src"><span class="who">2026年度 中間試験 三-3（満点5点）</span>
+    温度 <b>800[℃]</b> の高熱源と <b>25[℃]</b> の低熱源の間にはたらくカルノーサイクルの<b>熱効率</b>を求めよ。更に，高温熱源の温度を <b>2000[℃]</b> に増やしたら新たな熱効率を求めよ。したがって，理論的にカルノーサイクルの熱効率は<b>何の指標と関連性があるか</b>を答えよ。
+  </div>
+  <p class="tr">Find the thermal efficiency of a Carnot cycle operating between a hot reservoir at 800 °C and a cold reservoir at 25 °C. Then find the new efficiency if the hot reservoir is raised to 2000 °C. Hence state what quantity the Carnot efficiency is theoretically related to.</p>
+  <div class="eq">
+    <div class="r"><var>η</var><span class="op">=</span>1<span class="op">−</span>
+      <span class="fr"><span><var>T</var><sub class="jpv">低</sub> + 273</span><span><var>T</var><sub class="jpv">高</sub> + 273</span></span>
+    </div>
+    <div class="r">800℃<span class="op">:</span>&nbsp;1<span class="op">−</span>
+      <span class="fr"><span>298</span><span>1073</span></span>
+      <span class="op">=</span><span class="ans">72.2 %</span>
+      <span class="op" style="margin:0 1.8em"></span>
+      2000℃<span class="op">:</span>&nbsp;1<span class="op">−</span>
+      <span class="fr"><span>298</span><span>2273</span></span>
+      <span class="op">=</span><span class="ans">86.9 %</span></div>
+  </div>
+  <div class="tip"><span class="lbl">「何の指標」への答え</span>
+    <b>高熱源・低熱源の絶対温度（だけ）</b>。作動流体にも圧力にも依存しない。これがカルノーサイクルの理論的な意義。
+  </div>
+
+  <h3 class="st">火力発電 — 石炭1kgの出力と消費量</h3>
+  <div class="src"><span class="who">2026年度 中間試験 三-4（満点5点）</span>
+    火力発電所で<b>発熱量20[MJ/kg]</b>の石炭を用いて，<b>100万[kW]</b>の出力を得ている。発電所の<b>熱効率が45%</b>のとき，<b>石炭1[kg]の負担しうる出力[kWh]</b>と<b>石炭消費量[t/h]</b>を求めよ。
+  </div>
+  <p class="tr">A thermal power station uses coal with a calorific value of 20 MJ/kg to produce an output of 1,000,000 kW. If the plant's thermal efficiency is 45%, find the output that 1 kg of coal can support in kWh, and the coal consumption in t/h.</p>
+  <div class="eq">
+    <div class="r"><span class="jpv">1 kg あたり</span><span class="op">=</span>
+      <span class="fr"><span><var>H</var> × <var>η</var></span><span>3.6×10<sup>6</sup></span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>20×10<sup>6</sup> × 0.45</span><span>3.6×10<sup>6</sup></span></span>
+      <span class="op">=</span><span class="ans">2.5 kWh</span></div>
+    <div class="r"><span class="jpv">消費量</span><span class="op">=</span>
+      <span class="fr"><span>10<sup>6</sup> <span class="u" style="margin:0">kWh/h</span></span><span>2.5</span></span>
+      <span class="op">=</span>4×10<sup>5</sup><span class="u">kg/h</span><span class="op">=</span><span class="ans">400 t/h</span></div>
+  </div>
+
+  <h3 class="st">蒸気タービン効率</h3>
+  <div class="src"><span class="who">2026年度 中間試験 三-5（満点5点）</span>
+    蒸気タービン入り口及び出口の蒸気の<b>比エンタルピー</b>はそれぞれ <b>3373.7[kJ/kg]</b>，<b>1862.5[kJ/kg]</b> で<b>使用蒸気量は2000×10³[kg/h]</b>，<b>タービン出力は800[MW]</b>であったとする。このときの<b>タービン効率</b>を求めよ。
+  </div>
+  <p class="tr">The specific enthalpies of the steam at the inlet and outlet of a steam turbine are 3373.7 kJ/kg and 1862.5 kJ/kg respectively, the steam flow is 2000×10³ kg/h, and the turbine output is 800 MW. Find the turbine efficiency.</p>
+  <div class="eq">
+    <div class="r"><var>η</var><sub>T</sub><span class="op">=</span>
+      <span class="fr"><span><var>P</var><sub class="jpv">実出力</sub></span><span>(<var>h</var><sub class="jpv">入口</sub> − <var>h</var><sub class="jpv">出口</sub>) × <var>Q</var> ⁄ 3600</span></span>
+    </div>
+    <div class="r"><span class="op">=</span>
+      <span class="fr"><span>800×10<sup>3</sup></span><span>(3373.7 − 1862.5) × 2000×10<sup>3</sup> ⁄ 3600</span></span>
+      <span class="op">=</span>
+      <span class="fr"><span>800×10<sup>3</sup></span><span>839,556</span></span>
+      <span class="op">=</span><span class="ans">95.3 %</span></div>
+  </div>
+  <div class="note"><span class="lbl">ここでの 3600 は正しい</span>
+    <var>Q</var> が <b>kg/時</b>で与えられ、kW（= kJ/<b>秒</b>）にするために時→秒の換算が必要だから。
+    パターン②の水力とは事情が違う。<b>「時間が絡む単位の食い違いがあるときだけ 3600 を使う」</b>と覚える。
+  </div>
+</section>
+
+
+<section class="prio">
+  <h2>残り時間での優先順位</h2>
+  <ol>
+    <li>パターン ④⑤ — 電線荷重・たるみ・実長<span>定期で10点。2026年度中間でここだけで −9点だった。最大の伸びしろ。合成荷重の √ を忘れないことと、kg/m ↔ N の換算だけで大半が取れる。</span></li>
+    <li>パターン ⑦ — 対称座標法<span>単独10点。「Δ巻線で零相が切れる」の1点だけ理解すれば、あとは左右に分けて並列にするだけの機械作業。3つの回路図を描くのを忘れずに。</span></li>
+    <li>パターン ⑥ — 単位法<span>使う式は <var>Z</var><sub>B</sub> = <var>V</var><sub>B</sub>² ⁄ <var>S</var><sub>B</sub> と ×<var>S</var><sub>B</sub>⁄<var>S</var><sub>self</sub> の2本だけ。F点の電圧階級で <var>I</var><sub>B</sub> を出すことに注意。</span></li>
+    <li>パターン ② — 水力<span>物理は理解できている。3600 を入れない、それだけ。</span></li>
+    <li>パターン ①③ — 図1枚と式1本ずつ<span>コストが低いので確実に満点にしておく。</span></li>
+    <li>パターン ⑧ — 中間由来<span>出れば得、出なくても損の少ない範囲。</span></li>
+  </ol>
+</section>
+
+<footer>
+  出典：2024年度・2025年度 定期試験、2026年度 中間試験（いずれも答案および教員の朱記を含む）、講義ノート 電力9〜15.md<br>
+  2025年度定期の数値解は教員が ○ をつけた答案で確認済み。2024年度定期および2026年度中間の数値解はこちらの計算による。
+</footer>
+
+</div>
+</body>
+</html>
