@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電力工学 定期試験 — 択一・正誤 完全解説</title>
+<style>
+:root{
+  --paper:#E7EDEA;
+  --card:#FCFDFD;
+  --ink:#17201D;
+  --ink-2:#5C6B66;
+  --ink-3:#8A9993;
+  --rule:#C9D5D0;
+  --rule-2:#DEE7E3;
+  --ai:#1B5A6B;        /* 藍 — 正 / ○ */
+  --ai-bg:#E8F1F3;
+  --shu:#C2352A;       /* 朱 — 誤 / × */
+  --shu-bg:#FAEAE8;
+  --ochre:#8E6E1F;     /* 要注意 */
+  --ochre-bg:#F6F0DE;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono","Courier New",monospace;
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","MS Mincho",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--gothic);font-size:15px;line-height:1.75;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 96px}
+
+/* ---------- sticky control bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;background:rgba(231,237,234,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);
+}
+.bar-in{max-width:920px;margin:0 auto;padding:9px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar-title{font-size:12px;letter-spacing:.14em;color:var(--ink-2);font-weight:700;margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--card)}
+.seg button{
+  font:inherit;font-size:12.5px;padding:5px 11px;border:0;background:transparent;
+  color:var(--ink-2);cursor:pointer;white-space:nowrap;font-family:var(--gothic);
+}
+.seg button+button{border-left:1px solid var(--rule-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--ai);outline-offset:-2px}
+#q{
+  font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--rule);
+  border-radius:2px;background:var(--card);color:var(--ink);width:150px;font-family:var(--gothic);
+}
+#q:focus{outline:2px solid var(--ai);outline-offset:-1px;width:200px}
+
+/* ---------- hero ---------- */
+header.hero{padding:44px 0 30px}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--ink-3);font-weight:700;margin:0 0 12px}
+h1{
+  font-family:var(--gothic);font-size:clamp(27px,5.2vw,40px);line-height:1.28;
+  margin:0 0 6px;letter-spacing:-.01em;font-weight:800;
+}
+h1 small{display:block;font-size:.42em;font-weight:600;color:var(--ink-2);letter-spacing:.04em;margin-top:9px}
+.lede{font-family:var(--mincho);font-size:16px;line-height:1.95;color:var(--ink-2);margin:20px 0 0;max-width:60ch}
+.lede b{color:var(--ink);font-weight:700}
+
+/* ---------- answer grid (signature) ---------- */
+.sheet{
+  background:var(--card);border:1px solid var(--rule);margin:32px 0 0;
+  padding:20px 20px 16px;
+}
+.sheet h2{
+  font-size:12px;letter-spacing:.2em;margin:0 0 3px;color:var(--ink);font-weight:800;
+}
+.sheet p.sub{font-size:12px;color:var(--ink-3);margin:0 0 16px;line-height:1.6}
+.grid{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--mono)}
+.grid th{
+  font-size:10.5px;font-weight:600;color:var(--ink-3);border:1px solid var(--rule-2);
+  padding:3px 0;background:#F2F6F4;
+}
+.grid td{
+  border:1px solid var(--rule-2);text-align:center;padding:7px 0;
+  font-size:16px;font-weight:700;color:var(--ai);cursor:pointer;transition:background .12s;
+}
+.grid td:hover,.grid td:focus-visible{background:var(--ai-bg);outline:none}
+.grid td.tf{color:var(--ink)}
+.grid td.tf.no{color:var(--shu)}
+.grid+.grid{margin-top:-1px}
+.gridwrap+.gridwrap{margin-top:18px}
+.gridlabel{font-size:11px;letter-spacing:.16em;color:var(--ink-3);font-weight:700;margin:0 0 6px}
+body.hide .grid td{color:transparent}
+body.hide .grid td::after{content:"·";color:var(--ink-3)}
+
+/* ---------- how to use ---------- */
+.how{
+  border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:36px 0 8px;
+}
+.how h3{font-size:14px;margin:0 0 8px;letter-spacing:.02em}
+.how p{margin:0 0 8px;font-size:14px;color:var(--ink-2);line-height:1.85}
+.how p:last-child{margin-bottom:0}
+.k{font-family:var(--mono);font-size:12.5px;background:#E3EAE7;padding:1px 6px;border-radius:2px;color:var(--ink)}
+
+/* ---------- section headings ---------- */
+h2.sec{
+  font-size:13px;letter-spacing:.24em;font-weight:800;color:var(--ink);
+  margin:64px 0 4px;padding-bottom:9px;border-bottom:2px solid var(--ink);
+}
+h2.sec span{float:right;font-size:11px;letter-spacing:.1em;color:var(--ink-3);font-weight:600}
+
+/* ---------- question block ---------- */
+.q{
+  background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--rule);
+  margin:20px 0;padding:16px 18px 6px;
+}
+.q.flag{border-left-color:var(--ochre)}
+.q-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}
+.qn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+.qt{font-size:17px;font-weight:800;letter-spacing:-.005em}
+.qe{font-family:var(--mincho);font-size:12.5px;color:var(--ink-3);font-style:italic;margin:0 0 12px}
+.badge{
+  font-size:10.5px;letter-spacing:.1em;font-weight:700;padding:2px 8px;border-radius:2px;
+  border:1px solid;white-space:nowrap;
+}
+.badge.ok{color:var(--ai);border-color:#B6D0D6;background:var(--ai-bg)}
+.badge.warn{color:var(--ochre);border-color:#DECFA0;background:var(--ochre-bg)}
+
+/* ---------- option rows ---------- */
+.opt{
+  display:grid;grid-template-columns:36px 1fr;gap:0 14px;
+  padding:11px 0;border-top:1px solid var(--rule-2);align-items:start;
+}
+.q .opt:first-of-type{border-top:1px solid var(--rule)}
+.mark{
+  font-size:23px;line-height:1.15;text-align:center;font-weight:700;user-select:none;
+  font-family:var(--gothic);
+}
+.o .mark{color:var(--ai)}
+.x .mark{color:var(--shu)}
+.amb .mark{color:var(--ochre);font-size:19px;padding-top:2px}
+.jp{font-size:14.5px;line-height:1.7;font-weight:600}
+.en{font-family:var(--mincho);font-size:12.5px;color:var(--ink-3);font-style:italic;line-height:1.55;margin-top:2px}
+.why{
+  font-size:13px;color:var(--ink-2);line-height:1.75;margin-top:6px;
+  padding-left:12px;border-left:2px solid var(--rule-2);
+}
+.o .why{border-left-color:#BFD6DB}
+.x .why{border-left-color:#E7C4C0}
+.why b{color:var(--ink);font-weight:700}
+
+/* pick-me emphasis */
+.pick .jp::after{
+  content:"← これを選ぶ";font-size:11px;font-weight:700;color:var(--ai);
+  margin-left:9px;letter-spacing:.05em;white-space:nowrap;
+}
+.avoid .jp::after{
+  content:"← これが答え";font-size:11px;font-weight:700;color:var(--shu);
+  margin-left:9px;letter-spacing:.05em;white-space:nowrap;
+}
+
+/* ---------- notes / tables inside question ---------- */
+.note{
+  font-size:13px;line-height:1.8;background:#F3F7F5;border:1px solid var(--rule-2);
+  padding:11px 13px;margin:12px 0 14px;color:var(--ink-2);
+}
+.note.warn{background:var(--ochre-bg);border-color:#E3D5AC}
+.note b{color:var(--ink)}
+.note .lbl{
+  display:inline-block;font-size:10.5px;letter-spacing:.14em;font-weight:800;
+  color:var(--ochre);margin-bottom:4px;
+}
+.note.plain .lbl{color:var(--ink-2)}
+.mini{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13px}
+.mini th,.mini td{border:1px solid var(--rule-2);padding:6px 9px;text-align:left;vertical-align:top;line-height:1.6}
+.mini th{background:#F2F6F4;font-weight:700;font-size:12px}
+.mini td.c{text-align:center;font-weight:700}
+.mini td.yes{color:var(--ai)}
+.mini td.no{color:var(--shu)}
+.eq{
+  font-family:var(--mono);font-size:14px;text-align:center;padding:12px 8px;
+  background:#F3F7F5;border:1px solid var(--rule-2);margin:12px 0;line-height:2;
+  overflow-x:auto;white-space:nowrap;
+}
+.eq em{font-style:italic;font-family:var(--mincho)}
+.flow{
+  font-family:var(--mono);font-size:12px;line-height:1.85;background:#F3F7F5;
+  border:1px solid var(--rule-2);padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre;
+}
+
+/* ---------- true/false ---------- */
+.tf{background:var(--card);border:1px solid var(--rule);margin:20px 0;padding:16px 18px}
+.tf-head{display:flex;gap:11px;align-items:baseline;margin-bottom:9px}
+.tf-n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-3)}
+.tf-t{font-size:16px;font-weight:800}
+.yr{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:11px}
+.yr th{
+  font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-weight:700;text-align:left;
+  padding:5px 9px;border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+.yr td{padding:8px 9px;border-bottom:1px solid var(--rule-2);line-height:1.65;vertical-align:top}
+.yr td.ans{text-align:center;font-size:20px;font-weight:700;width:52px}
+.yr td.ans.o{color:var(--ai)}
+.yr td.ans.x{color:var(--shu)}
+.yr .u{border-bottom:2px solid currentColor;font-weight:800}
+.fact{
+  font-size:13.5px;line-height:1.85;color:var(--ink-2);
+  border-left:3px solid var(--ai);padding:2px 0 2px 14px;margin:12px 0 0;
+}
+.fact b{color:var(--ink)}
+.fact .lbl{
+  display:block;font-size:10.5px;letter-spacing:.16em;font-weight:800;color:var(--ai);margin-bottom:3px;
+}
+
+/* ---------- quick reference ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--card)}
+.two>div{padding:15px 17px}
+.two>div+div{border-left:1px solid var(--rule)}
+.two h4{font-size:12px;letter-spacing:.12em;margin:0 0 11px;font-weight:800}
+.two h4.o{color:var(--ai)}
+.two h4.x{color:var(--shu)}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{font-size:13px;line-height:1.6;padding:5px 0 5px 17px;position:relative;border-top:1px solid var(--rule-2)}
+.two li:first-child{border-top:0}
+.two li::before{position:absolute;left:0;top:5px;font-weight:700;font-size:13px}
+.two .o li::before{content:"○";color:var(--ai)}
+.two .x li::before{content:"×";color:var(--shu)}
+
+.final{border:2px solid var(--ink);background:var(--card);padding:18px 20px;margin:26px 0 0}
+.final h4{font-size:12px;letter-spacing:.2em;margin:0 0 12px;font-weight:800}
+.final ol{margin:0;padding-left:20px}
+.final li{font-size:14.5px;line-height:1.8;margin-bottom:8px;font-weight:600}
+.final li:last-child{margin-bottom:0}
+.final li span{font-weight:400;color:var(--ink-2);font-size:13.5px}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3);line-height:1.8}
+
+/* ---------- filter / quiz states ---------- */
+body.hide .why,body.hide .mark,body.hide .yr td.ans,body.hide .fact{visibility:hidden}
+body.hide .opt{cursor:pointer}
+body.hide .opt.shown .why,body.hide .opt.shown .mark{visibility:visible}
+body.hide .tf.shown td.ans,body.hide .tf.shown .fact{visibility:visible}
+body.hide .tf{cursor:pointer}
+body.mode-o .opt.x,body.mode-x .opt.o{opacity:.32}
+body.mode-o .opt.x .jp,body.mode-x .opt.o .jp{font-weight:400}
+.hidden{display:none !important}
+.nores{padding:28px 0;text-align:center;color:var(--ink-3);font-size:14px}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px 72px}
+  .two{grid-template-columns:1fr}
+  .two>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .opt{grid-template-columns:28px 1fr;gap:0 10px}
+  .mark{font-size:20px}
+  .bar-title{width:100%;margin-bottom:2px}
+  #q{width:100%}
+  .grid td{font-size:14px;padding:6px 0}
+  .grid th{font-size:9px}
+  .pick .jp::after,.avoid .jp::after{display:block;margin:3px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+@media print{
+  :root{--paper:#fff;--card:#fff;--rule:#999;--rule-2:#ccc;--ink:#000;--ink-2:#333;--ink-3:#555}
+  body{font-size:10pt;background:#fff}
+  .bar,.how,footer .noprint{display:none !important}
+  body.hide .why,body.hide .mark,body.hide .yr td.ans,body.hide .fact{visibility:visible !important}
+  body.mode-o .opt,body.mode-x .opt{opacity:1 !important}
+  body.mode-o .opt .jp,body.mode-x .opt .jp{font-weight:600 !important}
+  .hidden{display:block !important}
+  .wrap{max-width:none;padding:0}
+  header.hero{padding:0 0 12px}
+  h1{font-size:20pt}
+  .q,.tf,.sheet,.two,.final{break-inside:avoid;page-break-inside:avoid}
+  h2.sec{break-after:avoid;margin-top:22pt}
+  .mark{font-size:14pt}
+  .o .mark::after{content:" 正";font-size:7pt;letter-spacing:0}
+  .x .mark::after{content:" 誤";font-size:7pt;letter-spacing:0}
+  a{text-decoration:none;color:#000}
+}
+
+/* ================= view switch & quiz ================= */
+body.quiz-on .studyonly{display:none}
+body.quiz-on #studyView{display:none}
+.seg button.tab[aria-pressed="true"]{background:var(--ai);color:#fff}
+
+#quizView{padding-bottom:30px}
+
+.qz-setup{background:var(--card);border:1px solid var(--rule);padding:20px 20px 22px;margin-top:10px}
+.qz-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 15px}
+.qz-row .lab{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:800;width:76px;flex:none}
+.chip{
+  font:inherit;font-family:var(--gothic);font-size:13px;padding:6px 14px;
+  border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
+  cursor:pointer;border-radius:2px;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.chip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+.qz-hint{font-size:12px;color:var(--ink-3);line-height:1.75;margin:0 0 17px;border-left:2px solid var(--rule);padding-left:12px}
+.btn{
+  font:inherit;font-family:var(--gothic);font-size:14px;font-weight:800;letter-spacing:.1em;
+  padding:11px 28px;border:1px solid var(--ai);background:var(--ai);color:#fff;
+  cursor:pointer;border-radius:2px;
+}
+.btn:hover{opacity:.87}
+.btn.ghost{background:transparent;color:var(--ai)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.qz-top{display:flex;align-items:center;gap:13px;margin:26px 0 11px}
+.qz-prog{flex:1;height:3px;background:var(--rule-2);position:relative}
+.qz-prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ai);width:0;transition:width .2s}
+.qz-count,.qz-score{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink-3)}
+.chip.sm{font-size:11px;padding:5px 10px;flex:none}
+#qzRun.en-off .qz-en{display:none}
+#qzRun.en-off .qzopt .en{display:none !important}
+.qz-score b{color:var(--ai)}
+
+.qz-card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:19px 20px 18px}
+.qz-kind{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--ink-3);margin-bottom:9px}
+.qz-kind b{color:var(--ai);letter-spacing:.18em}
+.qz-prompt{font-size:17px;font-weight:800;line-height:1.62;margin:0 0 4px}
+.qz-en{font-family:var(--mincho);font-size:12.5px;color:var(--ink-3);font-style:italic;margin:0 0 15px}
+.qz-stmt{font-size:16px;line-height:1.85;background:#F3F7F5;border:1px solid var(--rule-2);padding:14px 15px;margin:0 0 16px}
+.qz-stmt .u{border-bottom:2px solid currentColor;font-weight:800}
+.qz-yr{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);display:block;margin-bottom:7px}
+
+.qzopt{
+  display:grid;grid-template-columns:30px 1fr;gap:0 12px;width:100%;text-align:left;
+  font:inherit;font-family:var(--gothic);font-size:15px;line-height:1.7;color:var(--ink);
+  background:var(--card);border:1px solid var(--rule-2);padding:12px 14px;margin:0 0 8px;
+  cursor:pointer;border-radius:2px;transition:background .12s,border-color .12s;
+}
+.qzopt:hover:not(:disabled){background:#F1F6F4;border-color:var(--rule)}
+.qzopt:disabled{cursor:default}
+.qzopt .jp{display:block}
+.qzopt .ltr{font-family:var(--mono);font-weight:800;font-size:13px;color:var(--ink-3);padding-top:3px}
+.qzopt .en{font-family:var(--mincho);font-size:12px;color:var(--ink-3);font-style:italic;margin-top:2px;display:none}
+.qzopt.done .en{display:block}
+.qzopt .why{font-size:12.5px;color:var(--ink-2);line-height:1.75;margin-top:6px;display:none}
+.qzopt.done .why{display:block}
+.qzopt.right{border-color:var(--ai);background:var(--ai-bg)}
+.qzopt.right .ltr{color:var(--ai)}
+.qzopt.wrong{border-color:var(--shu);background:var(--shu-bg)}
+.qzopt.wrong .ltr{color:var(--shu)}
+.qzopt.dim{opacity:.5}
+
+.qz-tfrow{display:flex;gap:10px}
+.qz-tf{
+  flex:1;font:inherit;font-family:var(--gothic);font-size:30px;font-weight:700;line-height:1.15;
+  padding:15px 0 13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);
+  cursor:pointer;border-radius:2px;
+}
+.qz-tf small{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--ink-3);margin-top:4px}
+.qz-tf:hover:not(:disabled){background:#F1F6F4}
+.qz-tf:disabled{cursor:default}
+.qz-tf.right{border-color:var(--ai);background:var(--ai-bg);color:var(--ai)}
+.qz-tf.wrong{border-color:var(--shu);background:var(--shu-bg);color:var(--shu)}
+.qz-tf.dim{opacity:.5}
+
+.qz-verdict{font-size:12.5px;font-weight:800;letter-spacing:.12em;margin:16px 0 0;padding:9px 13px;border-radius:2px}
+.qz-verdict.ok{color:var(--ai);background:var(--ai-bg);border:1px solid #B6D0D6}
+.qz-verdict.ng{color:var(--shu);background:var(--shu-bg);border:1px solid #E5C0BB}
+.qz-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.qz-link{
+  font:inherit;font-family:var(--gothic);font-size:12.5px;background:none;border:0;
+  color:var(--ai);cursor:pointer;text-decoration:underline;padding:0;
+}
+.qz-foot .qz-link{margin-left:auto}
+.qz-kbd{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin:12px 0 0}
+
+.qz-res{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:24px 22px;margin-top:26px}
+.qz-big{font-family:var(--mono);font-size:46px;font-weight:800;line-height:1.05;margin:0}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:8px 0 20px;line-height:1.8}
+.qz-list{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--rule-2)}
+.qz-list li{
+  display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--rule-2);font-size:13.5px;line-height:1.65;
+}
+.qz-list .mk{font-weight:800;font-size:15px;text-align:center}
+.qz-list .mk.ok{color:var(--ai)}
+.qz-list .mk.ng{color:var(--shu)}
+.qz-list .tag{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+
+@media (max-width:640px){
+  .qz-row .lab{width:100%;margin-bottom:2px}
+  .qz-big{font-size:38px}
+  .qzopt{font-size:14.5px;grid-template-columns:24px 1fr;gap:0 9px;padding:11px 12px}
+  .qz-tf{font-size:26px}
+  .qz-list li{grid-template-columns:20px 1fr;gap:8px}
+  .qz-list .tag{display:none}
+  .qz-top{flex-wrap:wrap;row-gap:8px}
+  .qz-prog{flex-basis:100%;order:3}
+}
+@media print{#quizView{display:none !important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-title">電力工学 · 択一 &amp; 正誤</div>
+    <div class="seg" role="group" aria-label="表示の切替">
+      <button class="tab" id="tabStudy" aria-pressed="true">学習</button>
+      <button class="tab" id="tabQuiz" aria-pressed="false">クイズ</button>
+    </div>
+    <div class="seg studyonly" role="group" aria-label="設問の聞き方">
+      <button id="mNone" aria-pressed="true">両方</button>
+      <button id="mO" aria-pressed="false">正しいのは</button>
+      <button id="mX" aria-pressed="false">間違うのは</button>
+    </div>
+    <div class="seg studyonly" role="group" aria-label="解答の表示">
+      <button id="mHide" aria-pressed="false">答を隠す</button>
+    </div>
+    <input id="q" class="studyonly" type="search" placeholder="検索 たるみ / 調相 …" aria-label="選択肢を検索">
+  </div>
+</div>
+
+<div class="wrap">
+
+<div id="studyView">
+
+<header class="hero">
+  <p class="eyebrow">2026年度 定期試験 対策</p>
+  <h1>択一 &amp; 正誤 完全解説
+    <small>4EELR 電力工学（担当教員：李暁楊）</small></h1>
+  <p class="lede">
+    李先生は<b>同じ選択肢を毎年使い回し、設問だけ「正しいのはどちらか」↔「間違うのはどちらか」で反転させる</b>。
+    だから記号を覚えても意味がない。ここでは<b>全ての選択肢に ○（真）／×（偽）を付けてある</b>。
+    本番では設問の1行目だけ読んで、対応する印の文を探せばいい。
+  </p>
+</header>
+
+<section class="sheet">
+  <h2>解答欄 — 2026年度 予測</h2>
+  <p class="sub">2025年度の採点済み答案（83点）と教員の赤ペン訂正から復元。セルをタップすると各問へ飛ぶ。</p>
+
+  <div class="gridwrap">
+    <p class="gridlabel">一．択一問題（20問／40点）</p>
+    <table class="grid" id="g1"><tbody></tbody></table>
+  </div>
+
+  <div class="gridwrap">
+    <p class="gridlabel">二．正誤問題（10問／20点）</p>
+    <table class="grid" id="g2"><tbody></tbody></table>
+  </div>
+</section>
+
+<div class="how">
+  <h3>使い方</h3>
+  <p><span class="k">正しいのは</span> / <span class="k">間違うのは</span> を切り替えると、探すべき側の文だけが濃く残る。</p>
+  <p><span class="k">答を隠す</span> で ○×と理由が消える。行をタップするとその行だけ答え合わせできる。</p>
+  <p>印刷すると全て展開された状態で出るので、そのまま紙のチートシートになる。</p>
+</div>
+
+<h2 class="sec">第一部 · 択一問題<span>20問 / 40点</span></h2>
+<div id="mcList"></div>
+
+<h2 class="sec">第二部 · 正誤問題<span>10問 / 20点</span></h2>
+<p class="lede" style="font-size:14px;margin:16px 0 0">
+  毎年<b>同じ10命題</b>。一語だけ書き換えて正誤を反転させる。
+  2025年度の正解は <b>○ × ○ × ○ × ○ × ○ ×</b> の完全交互だった（検算に使える）。
+</p>
+<div id="tfList"></div>
+
+<h2 class="sec">第三部 · 常に○ / 常に× 早見表<span>直前確認</span></h2>
+<div class="two">
+  <div>
+    <h4 class="o">常に ○ ―「正しいのは」で選ぶ</h4>
+    <ul class="o" id="listO"></ul>
+  </div>
+  <div>
+    <h4 class="x">常に × ―「間違うのは」で選ぶ</h4>
+    <ul class="x" id="listX"></ul>
+  </div>
+</div>
+
+<div class="final">
+  <h4>最後に3つだけ</h4>
+  <ol>
+    <li>設問1行目の「正しい」「間違う」に丸をつけてから選択肢を読む<br><span>一番多いミス。反転に気づかないと20点飛ぶ。</span></li>
+    <li>Q19 は「地絡」か「断線」か<br><span>地絡・短絡＝非対称<b>並列</b>故障／断線＝非対称<b>直列</b>故障。1語で答えが変わる。</span></li>
+    <li>Q8 の単位は [Wh]<br><span>同じ数字の [Ah] が必ずダミーで混ざっている。5088 × 3.7 ÷ 1000 = 18.83 [Wh]。</span></li>
+  </ol>
+</div>
+
+<footer>
+  出典：2024年度・2025年度 定期試験（答案および教員の赤ペン訂正）、2025年度・2026年度 中間試験、講義ノート 電力9〜15.md<br>
+  <span class="noprint">確度について — <b>確定</b>＝採点済み答案・教員の訂正・講義ノートの三点が一致。<b>要注意</b>＝先生の鍵と講義の記述が食い違う、または真の選択肢が2つありうる問題。</span>
+</footer>
+
+</div>
+
+<div id="quizView" hidden>
+
+<header class="hero">
+  <p class="eyebrow">ランダム演習モード</p>
+  <h1>クイズ
+    <small>毎回、出題形式も選択肢も入れ替わる</small></h1>
+  <p class="lede">
+    同じ論点でも <b>「正しいのはどれか」↔「間違うのはどれか」</b> が毎回ランダムに反転し、
+    選択肢は<b>過去に出た全候補のプールから引き直される</b>（5個以上ある問題は毎回違う顔ぶれになる）。
+    さらに一定の確率で<b>○×形式</b>に化ける。記号ではなく<b>中身</b>で答える練習になる。
+  </p>
+</header>
+
+<section class="qz-setup" id="qzSetup">
+  <div class="qz-row">
+    <span class="lab">出題数</span>
+    <div class="chips" data-g="count">
+      <button class="chip" data-v="5">5問</button>
+      <button class="chip" data-v="10" aria-pressed="true">10問</button>
+      <button class="chip" data-v="20">20問</button>
+      <button class="chip" data-v="30">30問</button>
+      <button class="chip" data-v="0">全論点</button>
+    </div>
+  </div>
+  <div class="qz-row">
+    <span class="lab">範囲</span>
+    <div class="chips" data-g="scope">
+      <button class="chip" data-v="all" aria-pressed="true">両方</button>
+      <button class="chip" data-v="mc">択一の論点のみ</button>
+      <button class="chip" data-v="tf">正誤の命題のみ</button>
+    </div>
+  </div>
+  <div class="qz-row">
+    <span class="lab">形式</span>
+    <div class="chips" data-g="fmt">
+      <button class="chip" data-v="orig" aria-pressed="true">原形式のまま（推奨）</button>
+      <button class="chip" data-v="mc">4択に固定</button>
+      <button class="chip" data-v="tf">○×に固定</button>
+      <button class="chip" data-v="wild">形式もランダム化（発展）</button>
+    </div>
+  </div>
+  <div class="qz-row">
+    <span class="lab">解説</span>
+    <div class="chips" data-g="fb">
+      <button class="chip" data-v="now" aria-pressed="true">1問ごと</button>
+      <button class="chip" data-v="end">最後にまとめて</button>
+    </div>
+  </div>
+  <p class="qz-hint">
+    「原形式のまま」＝択一の論点は常に4択、正誤の命題は常に○×のまま（本番と同じ）。方向（正しい／間違う）と選択肢の組合せだけが毎回変わる。<br>
+    「形式もランダム化」は択一を○×に、正誤を4択に組み替えることもある発展モード（本番には出ない出題形式を含む）。<br>
+    <b>△（先生の鍵と講義が食い違う選択肢）は出題から除外</b>してある。答えが一意に決まらないため。
+  </p>
+  <button class="btn" id="qzStart">開始する</button>
+</section>
+
+<section id="qzRun" hidden>
+  <div class="qz-top">
+    <span class="qz-count" id="qzCount">1 / 10</span>
+    <div class="qz-prog"><i id="qzBar"></i></div>
+    <span class="qz-score" id="qzScore">正解 <b>0</b></span>
+    <button class="chip sm" id="qzEnToggle" aria-pressed="true" title="英訳の表示 / 非表示">EN</button>
+    <button class="chip sm" id="qzBackSetup" title="設定画面に戻る（現在の進行は失われます）">設定へ</button>
+  </div>
+  <div class="qz-card" id="qzCard"></div>
+  <div class="qz-foot" id="qzFoot"></div>
+  <p class="qz-kbd">キー操作 &nbsp;<b>1〜5</b> 選択肢 / <b>O</b>・<b>X</b> で ○× / <b>Enter</b> 次へ</p>
+</section>
+
+<section id="qzDone" hidden></section>
+
+</div>
+
+</div>
+
+<script>
+/* ============ DATA ============ */
+const KEY1=["A","C","D","B","D","B","C","A","B","A","C","C","C","C","C","D","D","D","D","D"];
+const KEY2=["○","×","○","×","○","×","○","×","○","×"];
+
+const MC=[
+{n:1,t:"電力系統とは",e:"What is a power system?",conf:1,opts:[
+ ["o","発電から需要家に至るまでの一連のシステムのこと","The entire chain from generation through to the consumer","これが定義。<b>発電→送電→変電→配電→需要家</b> の全体を指す。"],
+ ["x","電気のみを生じるシステムのこと","A system that only produces electricity","発電だけでは系統にならない。"],
+ ["x","電圧をいじる／変化させるシステムのこと","A system that changes voltage","それは「変電」という一部分にすぎない。"],
+ ["x","電気を分配（配分）するシステムのこと","A system that distributes electricity","それは「配電」という一部分にすぎない。"]],
+ note:["plain","覚え方","一部分だけを指している選択肢は全部 ×。「一連の」「〜から〜まで」が入っていれば ○。"]},
+
+{n:2,t:"日本で実用されている最高送電電圧",e:"Highest transmission voltage in practical use in Japan",conf:1,opts:[
+ ["x","125 [kV]","",'低すぎる。'],
+ ["x","275 [kV]","",'実在する電圧階級（超高圧）だが最高ではない。'],
+ ["o","500 [kV]","",'<b>これが実運用上の最高電圧。</b>'],
+ ["x","1000 [kV]","",'1000 kV <b>設計</b>の線路（西群馬幹線など）は建設済みだが、実際は 500 kV で運用中。']],
+ note:["warn","罠","「1000 kV の設備がある」のは事実なので引っかかりやすい。設問は「<b>実用</b>されている」なので 500 kV。"]},
+
+{n:3,t:"カルノーサイクル",e:"Carnot cycle",conf:1,opts:[
+ ["o","熱効率を向上するために、熱源の温度差を<b>開けれ</b>ばよい","To raise efficiency, widen the temperature gap","η = 1 − T₂/T₁。差が大きいほど効率が上がる。"],
+ ["x","熱効率を向上するために、熱源の温度差を<b>小さく</b>すればよい","To raise efficiency, narrow the gap","逆。差を縮めると効率は落ちる。"],
+ ["o","スターリングエンジンはカルノーサイクルの一つの応用<b>である</b>","The Stirling engine is an application of the Carnot cycle","講義どおり。"],
+ ["x","スターリングエンジンはカルノーサイクルの応用<b>ではない</b>","The Stirling engine is not an application","否定形にされたら ×。"],
+ ["o","サイクルを実現するため、<b>高低熱源</b>が必要／で結構","Both a hot and a cold reservoir are needed","熱を捨てる先がないと仕事が取り出せない。"],
+ ["x","サイクルを実現するため、<b>単独熱源</b>で結構／で十分","A single reservoir is enough","<b>定番の「間違い」選択肢。</b>"]],
+ eq:"η<sub>C</sub> = W / Q₁ = (T₁ − T₂) / T₁ = 1 − T₂ / T₁　　（T は絶対温度 K）",
+ note:["plain","要点","カルノー効率は<b>高熱源と低熱源の絶対温度だけ</b>で決まる。作動流体にも圧力にも依存しない。"]},
+
+{n:4,t:"水蒸気",e:"Steam and the states of water",conf:1,opts:[
+ ["o","常温の水<b>も圧縮水</b>である","Room-temperature water is compressed water","飽和温度より低い液体＝圧縮水（サブクール水）。"],
+ ["x","常温の水<b>も飽和水</b>である","Room-temperature water is saturated water","飽和水は「その圧力での沸点にある水」。常温の水は圧縮水。"],
+ ["o","<b>湿り蒸気には水蒸気と液体水が共に存在</b>している","Wet steam contains both vapour and liquid water","湿り蒸気の定義そのもの。"],
+ ["x","乾き蒸気の温度が 100℃ を<b>超えることができない</b>","Dry steam cannot exceed 100 °C","圧力を上げれば飽和温度も上がる。過熱蒸気なら余裕で超える。"],
+ ["o","過熱蒸気の温度が 100℃ を<b>超えることができる</b>","Superheated steam can exceed 100 °C","火力発電では 500〜600 ℃ 級。"],
+ ["o","超臨界水蒸気は水の<b>第4形態である</b>","Supercritical water is the 4th state of water","固体・液体・気体に次ぐ第4の状態。"],
+ ["x","超臨界水蒸気は水の<b>第4形態ではない</b>","It is not the 4th state","否定形は ×。"],
+ ["x","超臨界水蒸気は水の<b>第5形態である</b>","It is the 5th state","数字を変えてくる罠。正しくは第4。"]],
+ flow:"水の6区分（講義の並び）\n圧縮水 → 飽和水 → 湿り蒸気 → 乾き蒸気 → 過熱蒸気 → 超臨界蒸気",
+ note:["warn","混同注意","「第4形態」は<b>物質の状態（固／液／気／超臨界）</b>の数え方。上の6区分とは別の分類なので混ぜないこと。"]},
+
+{n:5,t:"原子力発電",e:"Nuclear power",conf:1,opts:[
+ ["o","現在用いている原子力発電所の原理は<b>核分裂</b>発電である","Present reactors use fission","核分裂で生じる熱を利用する。"],
+ ["x","現在用いている原子力発電所の原理は<b>核融合</b>発電である","Present reactors use fusion","核融合はまだ実用化されていない（ITER は実験炉）。"],
+ ["o","原子力発電の本質は<b>核分裂反応</b>のエネルギーで水を沸かして発電すること","The essence is boiling water with fission energy","結局は蒸気タービン発電。"],
+ ["x","原子力発電の本質は<b>核融合反応</b>で発生する熱で…","…with fusion energy","「融合」と書いてあったら ×。"],
+ ["o","安全運転のため、複数の安全システムが<b>必須である／必要である</b>","Multiple safety systems are required","5重の壁 ＋ ECCS（非常用炉心冷却系）。"],
+ ["x","安全運転のため、複数の安全システムが<b>必要ではない</b>","…are not required","否定形は ×。"],
+ ["x","現在、よく利用される原子炉は <b>BWR のみ</b>である","Only BWR is widely used","<b>BWR / ABWR / PWR</b> の3種が使われている。"],
+ ["x","現在、よく利用される原子炉は <b>ITER のみ</b>である","Only ITER","ITER は核融合の実験炉。発電所ではない。"]],
+ mini:[["","BWR（沸騰水型）","PWR（加圧水型）"],
+       ["構造","簡単・安価・効率良い","配管複雑・高価・効率は BWR より低い"],
+       ["弱点","放射能を帯びた蒸気がタービンまで来る／外力に弱い","—"],
+       ["強み","—","安全性が高い"]]},
+
+{n:6,t:"調速機（ガバナ）",e:"Governor",conf:2,opts:[
+ ["o pick","ガバナは水車の回転速度を<b>安定する</b>装置","A device that stabilises turbine speed","2024・2025 の<b>両年ともこちらが正解扱い</b>。"],
+ ["amb","ガバナは水車の回転速度を<b>調整する</b>装置","A device that adjusts turbine speed","内容としては正しいが、先生の鍵は「安定」。両方並んでいたら<b>選ばない</b>。"],
+ ["o","ガバナは水車の回転速度を<b>調整・安定する</b>装置","Adjusts and stabilises turbine speed","両方書いてあれば文句なしの ○。"],
+ ["x","現在に用いるガバナは<b>機械式しかない</b>","Only mechanical governors exist today","電子式・デジタル式もある。"],
+ ["o","現代のガバナは機械式<b>以外に電子式もある</b>","Electronic types also exist",""],
+ ["x","ガバナは<b>水車にしか使えない</b>","Usable only on water turbines","蒸気タービン・エンジンなど回転機全般に使える。"],
+ ["o","ガバナは水車<b>などの回転機に使える</b>","Usable on rotating machines generally",""],
+ ["x","ガバナの原理は<b>正帰還</b>である","The principle is positive feedback","<b>負帰還</b>。正帰還だと発散して制御にならない。"]],
+ note:["warn","要注意","「安定する装置」と「調整する装置」が<b>両方</b>並んでいたら「安定」を選ぶ。2024・2025 の両年でその選び方が正解になっているが、先生の出題ミス寄りなので理屈では説明できない。この問題は電力1〜8の範囲で、講義ノートからの裏取りができていない。"]},
+
+{n:7,t:"太陽光発電",e:"Solar PV",conf:1,opts:[
+ ["o","系統連系型太陽光発電システムが住宅に<b>設置できる／建設できる</b>","Grid-tied PV can be installed on houses","余剰売電・全量売電など住宅用が主流。"],
+ ["x","系統連系型太陽光発電システムは住宅に<b>建設できない</b>","Cannot be installed on houses","否定形は ×。"],
+ ["o","<b>I-V カーブは太陽電池の電気特性である</b>","The I–V curve is a PV cell characteristic","I-Vカーブ・P-Vカーブが講義の標準。"],
+ ["x","I-V カーブは太陽電池の電気特性<b>ではない</b>","Is not a characteristic","否定形は ×。"],
+ ["o","太陽光さえあれば、太陽電池が<b>発電し続ける</b>","With sunlight the cell keeps generating","光が当たれば発電するのが原理。"],
+ ["o","太陽光発電システムは<b>独立で発電できる</b>","Stand-alone (off-grid) PV is possible","独立システムは講義で扱っている。"],
+ ["x","太陽光発電システムは独立で発電<b>できない</b>","Stand-alone is impossible","独立システムは実在する。"],
+ ["x","太陽電池モジュールが<b>そのまま電力系統と繋げる</b>","A module can be wired directly to the grid","<b>パワーコンディショナ（PCS）で直流→交流変換が必須。</b>"]],
+ flow:"システム構成（順に言えると強い）\n太陽電池アレイ → 接続箱 → パワーコンディショナ → 分電盤 → 売電／買電電力量計 → 商用系統"},
+
+{n:8,t:"リチウムイオン電池のワット時容量",e:"Watt-hour capacity of a Li-ion battery",conf:1,opts:[
+ ["o","単位が [Wh] の選択肢","The option whose unit is [Wh]","ワット時容量を聞かれているので必ず [Wh]。"],
+ ["x","同じ数字の [Ah] の選択肢","Same number but in [Ah]","[Ah] は電荷量で、電圧を掛けていない量。<b>必ずダミーで混ざっている。</b>"]],
+ eq:"W [Wh] = C [Ah] × V [V] = C [mAh] × V [V] ÷ 1000",
+ mini:[["年度","機種","容量","計算","答"],
+       ["2024","iPhone15ProMax","4422 mAh","4422 × 3.7 ÷ 1000","16.36 [Wh]"],
+       ["2025","iPhone16ProMax","4685 mAh","4685 × 3.7 ÷ 1000","17.33 [Wh]"],
+       ["2026 予測","iPhone17ProMax","5088 mAh","5088 × 3.7 ÷ 1000","18.83 [Wh]"]],
+ note:["warn","選択肢の形","18.83[Ah] / 17.30[Ah] / 17.30[Wh] / <b>18.83[Wh]</b> のように、数字と単位を組み替えた4つが並ぶ。"]},
+
+{n:9,t:"交流送電",e:"AC transmission",conf:1,opts:[
+ ["o","送電電圧が<b>調整しやすい</b>","Voltage is easy to adjust","変圧器で簡単に昇降圧できる。交流最大の利点。"],
+ ["o","<b>三相3線式</b>は交流送電の主要送電方式","Three-phase 3-wire is the main scheme","送電の標準。"],
+ ["x","<b>三相4線式</b>は交流送電の主要送電方式","Three-phase 4-wire","4線式は配電（低圧）側。送電の主要方式ではない。"],
+ ["x","<b>単相3線式</b>は交流送電の主要送電方式","Single-phase 3-wire","それは住宅の引込（100/200 V）。"],
+ ["o","送電線は <b>3本で済む</b>","Only 3 conductors are needed","三相3線式なので。"],
+ ["x","<b>500 km 以上</b>の長距離送電に適応する","Suited to lines over 500 km","<b>長距離は直流（HVDC）が有利。</b>交流は充電電流・安定度の問題が出る。"],
+ ["o","<b>500 km 以下</b>の長距離送電に適応する","Suited to lines under 500 km","距離の向きが逆になっていないか必ず確認。"],
+ ["o","初期投資が<b>安い／比較的に低い</b>","Initial cost is low","直流は変換所が高価。交流のほうが安い。"]],
+ note:["warn","罠の中心","「500 km <b>以上</b>」か「500 km <b>以下</b>」か。1文字で正誤がひっくり返る。<b>2026年度中間試験で落とした問題。</b>"]},
+
+{n:10,t:"断路器（DS）と遮断器（CB）",e:"Disconnector vs circuit breaker",conf:1,opts:[
+ ["o","<b>遮断器</b>は電流が強制的に切断<b>できる</b>","The circuit breaker can force-interrupt current","遮断器の本業。"],
+ ["x","<b>断路器</b>は電流が強制的に切断<b>できる</b>","The disconnector can force-interrupt current","できない。無負荷でのみ開閉する。"],
+ ["o","断路器は電流が強制的に切断<b>できない</b>","The disconnector cannot interrupt current",""],
+ ["x","<b>遮断器</b>は開放的な機器である","The circuit breaker is an open-type device","開放的なのは<b>断路器</b>。"],
+ ["o","<b>断路器</b>は開放的な機器である","The disconnector is an open-type device","刃が開いたのが目視で確認できる。"],
+ ["x","<b>断路器</b>には消弧装置が<b>ある</b>","The disconnector has an arc-quenching device","ない。だから電流を切れない。"],
+ ["o","断路器には消弧装置が<b>ない</b>","The disconnector has no arc-quenching device",""],
+ ["o","<b>遮断器</b>には消弧装置が<b>ある</b>","The circuit breaker has an arc-quenching device",""]],
+ mini:[["項目","遮断器（CB）","断路器（DS）"],
+       ["電流の強制遮断","できる","できない（無負荷でのみ開閉）"],
+       ["消弧装置","ある","ない"],
+       ["構造","密閉的","開放的"],
+       ["役割","事故電流・負荷電流の遮断","点検時に確実に切り離す"]],
+ eq:"遮断（切）： 遮断器 → 断路器　　／　　投入（入）： 断路器 → 遮断器",
+ note:["plain","操作順序","先に<b>遮断器</b>で電流をゼロにしてから<b>断路器</b>を開く。逆にやるとアークで大事故。正誤問題でも出る。"]},
+
+{n:11,t:"架空送電線（たるみ・構造）",e:"Overhead transmission line",conf:1,opts:[
+ ["o","<b>夏季</b>に送電線のたるみが<b>大きい</b>","Sag is larger in summer","高温 → 電線が熱膨張 → 伸びる → たるむ。"],
+ ["x","<b>夏季</b>に送電線のたるみが<b>小さい</b>","Sag is smaller in summer","逆。"],
+ ["x","<b>冬季</b>に送電線のたるみが<b>大きい</b>","Sag is larger in winter","逆。冬は収縮してピンと張る。"],
+ ["o","<b>冬季</b>に送電線のたるみが<b>小さい</b>","Sag is smaller in winter",""],
+ ["o","架空送電線と鉄塔は<b>碍子で絶縁している</b>","Insulated from the tower by insulators","懸垂碍子・耐張碍子。"],
+ ["x","架空送電線と鉄塔と<b>そのまま繋がっている</b>","Directly connected to the tower","短絡してしまう。"],
+ ["x","架空送電線と鉄塔との間に<b>碍子はいらない</b>","No insulator needed","同上。"],
+ ["o","<b>鋼心アルミより線（ACSR）は広範囲で利用されている</b>","ACSR is widely used","軽量（アルミ）＋高抗張力（鋼心）の組合せ。"],
+ ["x","架空送電線路のたるみは<b>あまり変化しない</b>","Sag hardly changes","温度で明確に変わる。"]],
+ eq:"D = W S² / (8 T)　　温度↑ → 電線が伸びる → D ↑",
+ note:["warn","要注意","<b>2026年度中間試験で落とした問題。</b>定期でもそのまま出る。"]},
+
+{n:12,t:"架空送電線路で支配的な電気特性",e:"Dominant electrical characteristic of an overhead line",conf:1,opts:[
+ ["o","<b>リアクタンス X<sub>L</sub></b>（インダクタンス）は架空送電線路の支配的な電気特性","Inductive reactance dominates overhead lines","電線が空気中で大きく離れている → 静電容量が小さく、インダクタンスが効く。"],
+ ["x","<b>キャパシタンス X<sub>C</sub></b> は架空送電線路の支配的な電気特性","Capacitance dominates overhead lines","<b>入れ替えの罠。</b>それは地中線路の話。"],
+ ["x","電力系統に用いてる送電線は架空送電線路<b>のみ</b>である","Only overhead lines are used","地中線路（電力ケーブル）もある。"],
+ ["o","架空送電線路と地中送電線路は共に電力系統の送電線路である","Both overhead and underground are transmission lines",""],
+ ["x","架空送電線路のたるみは<b>あまり変化しない</b>","Sag hardly changes","温度で明確に変わる。"],
+ ["o","4択なら — 架空送電線で支配的なのは <b>インダクタンス</b>","For overhead: inductance","抵抗／インダクタンス／静電容量／全部 から選ぶ形もある。"]],
+ mini:[["","インダクタンス","静電容量"],
+       ["<b>架空</b>送電線路","<b>1.3 [mH/km]</b>","約 <b>10 [nF/km]</b>（＝0.01 μF/km）"],
+       ["<b>地中</b>線路（ケーブル）","約 0.2〜0.5 [μH/m]","<b>0.3〜0.7 [μF/km]</b>"]],
+ note:["plain","この数値は正誤問題（命題8）でもそのまま出る","ケーブルの静電容量は架空線の <b>10倍以上</b>。数値を入れ替えてくるので、4つとも覚えること。"]},
+
+{n:13,t:"地中送電線路で支配的な電気特性",e:"Dominant electrical characteristic of an underground cable",conf:1,opts:[
+ ["o","<b>静電容量（キャパシタンス X<sub>C</sub>）</b>が地中送電線路の支配的な電気特性","Capacitance dominates underground cables","導体と遮蔽層が絶縁体を挟んで密着 → コンデンサそのもの。"],
+ ["x","<b>リアクタンス X<sub>L</sub></b> は地中送電線路の支配的な電気特性","Reactance dominates cables","<b>入れ替えの罠。</b>"],
+ ["x","抵抗が地中送電線路の支配的な電気特性","Resistance dominates","×。"],
+ ["x","（4択の）以上全部／全部","All of the above","×。支配的なのは静電容量ひとつ。"],
+ ["o","地中送電線路には<b>分厚い絶縁層が必須</b>である","Cables need a thick insulation layer","CV ケーブル（ソリッド形）／OF ケーブル（加圧形）。"]],
+ note:["plain","地中送電線路の特徴","周辺環境への親和性が高い・占用領域が小さい・運転信頼性が高い ／ 一方で<b>建設費が高い・事故復旧が困難・大きな大地間静電容量への対策が必要</b>。"]},
+
+{n:14,t:"電力円線図",e:"Power circle diagram",conf:1,opts:[
+ ["o","電力円線図の大きさ（半径）は<b>系統電圧と関連性がある</b>","The radius is related to system voltage","半径は V<sub>s</sub>V<sub>r</sub>/B の形で電圧に比例する。"],
+ ["x","電力円線図の大きさ（半径）は送電線電圧と<b>関連しない</b>","The radius is unrelated to voltage","否定形は ×。"],
+ ["o","<b>運転点は受電端の電力出力で決められる</b>","The operating point is set by the receiving-end power","<b>受電端の負荷需要が先に決まり、送電端がそれに追従する。</b>"],
+ ["x","運転点は<b>送電端の電力入力</b>で決められる","Set by the sending-end input","<b>定番の「間違い」選択肢。</b>"],
+ ["o","電力円線図は送電端・受電端の有効電力と無効電力の関連性を<b>示すものである</b>","Shows the P–Q relation at both ends","円線図の目的そのもの。"],
+ ["x","電力円線図は…関連性を<b>示されないものである</b>","Does not show it","否定形は ×。"]],
+ note:["plain","講義の核心（丸暗記推奨）","送電電力として<b>有効電力と無効電力は独立に選定できるものではなく、一方を決めれば他方は決まってしまう</b>ことを示している。受電端が B → B′ に動くと送電端も A → A′ に動かざるを得ず、動ける先は<b>円周上のみ</b>。円周から外れると電圧変動・脱調。"]},
+
+{n:15,t:"調相・調相装置",e:"Reactive power (phase-modifying) control",conf:2,opts:[
+ ["o","調相は系統の<b>無効電力を調整</b>すること","Adjusts reactive power","定義どおり。<b>絶対に選ばない側。</b>"],
+ ["x avoid","調相は系統の<b>有効電力を調整</b>すること","Adjusts active power","<b>「間違うのは」で聞かれたらこれ。</b>"],
+ ["amb","調相は系統の<b>位相角を調整</b>すること","Adjusts the phase angle","語感に引きずられる罠。目的は「電圧維持」。<b>「有効電力」と同時に並んだら、そちらを優先する。</b>"],
+ ["o","調相装置は通常に<b>負荷側</b>に設置される","Installed on the load side","受電端で無効電力を吸収／供給する。"],
+ ["x","調相装置は通常に<b>電源側</b>に設置される","Installed on the source side","逆。"]],
+ note:["warn","要注意","「有効電力」と「位相角」の2つが<b>同時に並ぶ年がある</b>。その場合は必ず「有効電力」を選ぶ（2025年度の正解がこれ）。「無効電力」と「負荷側」は常に ○ なので、この2つは絶対に選ばない。"],
+ fact:["定義（講義原文）","調相 ＝ <b>線路に流出入する無効電力を調節して、電圧を一定に維持する操作</b>"],
+ mini:[["調相装置","メリット","デメリット"],
+       ["電力用コンデンサ／シャントリアクトル","安価・構造簡単","動作が遅い・段階的にしか調整できない"],
+       ["同期調相機","広範囲で連続的に調整可能","高価・保守困難"]],
+ mini2:[["バランスの崩れ方","起きること"],
+        ["有効電力が余る","周波数が上昇 → 系統崩壊"],
+        ["有効電力が不足","周波数が低下 → 系統崩壊"],
+        ["無効電力が余る（容量性）","受電端電圧が上昇"],
+        ["無効電力が不足（誘導性負荷過多）","受電端電圧が低下 ＋ 線路損失増加"]]},
+
+{n:16,t:"異常電圧（過電圧）",e:"Abnormal / over-voltage",conf:2,opts:[
+ ["x avoid","サージ性過電圧は<b>数サイクル持続</b>するものである","Surge overvoltage lasts several cycles","数サイクル持続するのは<b>短時間過電圧</b>。サージ性は<b>単発</b>。講義と正面から矛盾する唯一の文。"],
+ ["o","サージ性過電圧は<b>単発</b>のものである","Surge overvoltage is a one-shot event","講義どおり。"],
+ ["o pick","<b>雷サージは外部過電圧</b>と呼ばれることがある","Lightning surge is an external overvoltage","雷は系統の外から来る。<b>「正しいのは」ならこれが最も安全。</b>"],
+ ["x","避雷器は<b>唯一の</b>過電圧対策である","The arrester is the only countermeasure","架空地線・アークホーン・<b>絶縁協調</b>など他にもある。"],
+ ["amb","インパルス過電圧は<b>単発</b>のものである","Impulse overvoltage is a one-shot event","講義では「機器に印加する単発の電圧をインパルス電圧と呼ぶ」とあるので内容は ○。<b>しかし先生の鍵では ○ 扱いされていない。</b>選ばないこと。"]],
+ flow:"過電圧（異常電圧）の分類\n├─ 外部過電圧 ── 雷サージ ──────────┐\n└─ 内部過電圧 ┬ 開閉サージ ─────────┤ サージ性過電圧 ＝ 単発\n              ├ 高調波過電圧 ───────┐\n              └ 商用周波過電圧 ─────┤ 短時間過電圧 ＝ 数サイクル持続",
+ note:["warn","この問題は出題ミスの疑いがある","2025年度は「<b>正しいのはどちらか</b>」で <b>雷サージ＝外部過電圧</b> が正解だった。つまり先生の鍵ではインパルスの選択肢は ○ 扱いされていない。<br><br><b>対処法</b> — 「正しいのは」なら<b>「雷サージは外部過電圧」</b>。「間違うのは」なら<b>「サージ性過電圧は数サイクル持続する」</b>を選び、それが無い場合のみ「避雷器は唯一の対策」を選ぶ。"],
+ fact:["絶縁協調","系統の要所に避雷器を置き、機器の絶縁強度を「避雷器の保護レベル＋少しの余裕」に設定する考え方。"]},
+
+{n:17,t:"電力系統による障害（誘導障害）",e:"Interference caused by transmission lines",conf:1,opts:[
+ ["o","線路間<b>相互インダクタンス</b>で誘起するのが<b>電磁</b>誘導障害","Mutual inductance → electromagnetic interference","正しい組合せ。"],
+ ["o","線路間<b>静電容量</b>で誘起するのが<b>静電</b>誘導障害","Mutual capacitance → electrostatic interference","正しい組合せ。"],
+ ["o","線路<b>表面のコロナ放電</b>で誘起するのが<b>コロナ</b>障害","Corona discharge → corona interference","正しい組合せ。"],
+ ["x","線路間<b>相互インダクタンス</b>で誘起するのが<b>静電</b>誘導障害","Mutual inductance → electrostatic interference","<b>組合せ入れ替えの罠。</b>"],
+ ["x","線路間<b>静電容量</b>で誘起するのが<b>電磁</b>誘導障害","Mutual capacitance → electromagnetic interference","<b>組合せ入れ替えの罠。</b>"],
+ ["x avoid","送電線電磁界は<b>人体への影響が著しい</b>","Line EM fields significantly affect the human body","講義では顕著な影響はないとする立場。<b>定番の「間違い」選択肢。</b>"]],
+ note:["plain","覚え方","「<b>磁</b>気 ↔ インダク<b>タンス</b>」「<b>静電</b> ↔ <b>静電</b>容量」。同じ漢字がペアになる。"],
+ fact:["コロナ放電の影響","通信障害・電力損失・騒音・オゾン発生 → <b>対策が必要</b>。対策は多導体化、電線を太くする、シールドリング。"]},
+
+{n:18,t:"電力系統保護に「存在しない」保護",e:"Which protection does NOT exist",conf:1,opts:[
+ ["o","発電機保護","Generator protection","存在する。"],
+ ["o","変圧器保護","Transformer protection","存在する。"],
+ ["o","母線保護","Busbar protection","存在する。"],
+ ["o","送電線保護","Transmission line protection","存在する。"],
+ ["x avoid","<b>負荷保護</b>","Load protection","<b>存在しない。これが答え。</b>"]],
+ note:["plain","理由","講義の「保護対象と信号検出」では、保護対象は<b>発電機・変圧器・母線・送電線</b>の4つ。負荷（需要家設備）は電力会社の系統保護の対象ではなく、需要家側の責任範囲。"]},
+
+{n:19,t:"故障の種類と解析手法",e:"Fault types and analysis methods",conf:1,opts:[
+ ["o","三相短絡 ＝ 対称故障 → <b>単位法（p.u.法）</b>","Three-phase short = symmetrical fault → per-unit method","（イ）は毎年これ。"],
+ ["o","一線<b>地絡</b>・二線短絡 ＝ 非対称<b>並列</b>故障 → 対称座標法","Line-to-ground = asymmetric SHUNT fault","新しい経路ができる → 回路に<b>並列</b>に枝が刺さる。"],
+ ["o","一線<b>断線</b>・二線断線 ＝ 非対称<b>直列</b>故障 → 対称座標法","Open conductor = asymmetric SERIES fault","導体の<b>直列</b>な流れが断たれる。"],
+ ["x","一線<b>地絡</b>が非対称<b>直列</b>故障","Line-to-ground as a series fault","入れ替えの罠。"],
+ ["x","一線<b>断線</b>が非対称<b>並列</b>故障","Open conductor as a shunt fault","入れ替えの罠。"],
+ ["x","（イ）が対称座標法／（ハ）が単位法","Swapping the two methods","三相短絡は単位法、非対称は対称座標法。逆にしない。"]],
+ mini:[["問題文が…","（イ）","（ロ）","（ハ）"],
+       ["三相短絡は対称故障、<b>一線地絡</b>が（ロ）、（ハ）で解析","単位法","非対称<b>並列</b>故障","対称座標法"],
+       ["三相短絡は対称故障、<b>一線断線</b>が（ロ）、（ハ）で解析","単位法","非対称<b>直列</b>故障","対称座標法"]],
+ note:["warn","最重要トラップ","<b>2024年度は「地絡」、2025年度は「断線」だった。1語で答えが変わる。</b>試験では問題文の「地絡」「断線」に必ず下線を引いてから選択肢を見ること。"]},
+
+{n:20,t:"配電系統",e:"Distribution system",conf:1,opts:[
+ ["o","<b>再閉路技術は配電系統の信頼度を高めるため、広範囲に使用される</b>","Auto-reclosing is widely used to raise reliability","配電線事故の大半は一過性（雷・樹木接触）。一度切って入れ直せば <b>90%以上</b> 復旧する。"],
+ ["x","本線予備線方式の信頼度が高いため、<b>広範囲に</b>使用される","The main + spare line scheme is widely used","信頼度は高いが<b>設備が二重で高価</b>。重要負荷に限定される。"],
+ ["x","技術的に送電系統と<b>同じ</b>","Technically the same as transmission","電圧も構成も保護方式も違う。"],
+ ["o","技術的に送電系統と<b>違う</b>","Technically different from transmission",""],
+ ["x","<b>柱上変圧器の効率が良い</b>","Pole transformers are efficient","小容量で常時励磁されるため効率は良くない。"],
+ ["o","<b>V 結線</b>の柱上変圧器が<b>効率悪い</b>","The V-connection pole transformer is inefficient","V結線の利用率は √3⁄2 ≈ 86.6%。"]]}
+];
+
+const TF=[
+{n:1,t:"電力系統の構成",
+ rows:[["2024 / 2025 / 2026中間","電力系統は<b>発電・送電・変電・配電</b>で構成するシステムである","o"]],
+ en:"A power system consists of generation, transmission, substation and distribution.",
+ fact:"そのまま定義。<b>この命題は常に ○</b>。どれか一つが抜けていたり別の語に置き換えられていたら ×。"},
+
+{n:2,t:"揚水発電",
+ rows:[["2024","揚水発電は一般的な水力発電所<b class='u'>ではない</b>","o"],
+       ["2025","揚水発電は一般的な水力発電所<b class='u'>の一種類である</b>","x"],
+       ["2026中間","揚水発電は一般的な水力発電所<b class='u'>ではない</b>","o"]],
+ en:"Is pumped-storage hydro an ordinary hydroelectric plant?",
+ fact:"揚水発電は分類上「運用上の分類：流れ込み式・調整池式・貯水池式・<b>揚水式</b>」と<b>独立した区分</b>。機能的にも<b>発電源ではなく蓄電設備</b>（夜間の余剰電力で汲み上げ、昼のピークに放流。総合では電力を<b>消費</b>している）。だから「一般的な水力発電所」には含めない、というのが先生の立場。<br><br><b>「〜ではない」なら ○、「〜の一種類である」なら ×。</b>"},
+
+{n:3,t:"対称座標法",
+ rows:[["2024 / 2025","対称座標法は<b>不平衡故障</b>を解析する手法の一つである","o"]],
+ en:"The method of symmetrical components is one technique for analysing unbalanced faults.",
+ fact:"不平衡（非対称）な系を<b>正相・逆相・零相</b>の3つの平衡成分に分解して解く手法。<b>常に ○</b>。「平衡故障を解析する」に書き換えられたら ×（平衡＝三相短絡は単位法で足りる）。"},
+
+{n:4,t:"安定度の定義",
+ rows:[["2024","<b class='u'>定態</b>安定度は僅かな変動や緩やかな擾乱に対して同期を維持できる度合い","o"],
+       ["2025","<b class='u'>過渡</b>安定度は僅かな変動や緩やかな擾乱に対して同期を維持できる度合い","x"]],
+ en:"Definition of steady-state vs transient stability.",
+ fact:"<b>定態安定度</b> — 常時の<b>僅かな変動</b>や、非常に<b>緩やかな</b>発電機の入出力の擾乱に対して、同期を維持して安定に送電を継続できる度合い。<br><b>過渡安定度</b> — 地絡・短絡・断線・回線遮断・系統分離などの<b>急激で大きな擾乱</b>があったとき、再び安定状態を<b>回復</b>できる度合い。<br><br>文中に「<b>僅かな・緩やか</b>」があれば<b>定態</b>。頭の単語と一致していれば ○。"},
+
+{n:5,t:"コロナ放電と通信障害",
+ rows:[["2024","コロナ放電が発生している際に、通信障害を起こし易い<b class='u'>けど、対策の必要がない</b>","x"],
+       ["2025","コロナ放電が発生している際に、通信障害を起こす<b class='u'>ため、対策が必要である</b>","o"]],
+ en:"Does corona discharge require countermeasures?",
+ fact:"コロナ放電は<b>通信障害・電力損失・騒音・オゾン発生</b>を引き起こすので<b>対策が必要</b>。対策＝多導体化、電線を太くする、シールドリング。<br><br><b>語尾だけ見ればいい。</b>「対策が必要」→ ○ ／「対策の必要がない」→ ×。"},
+
+{n:6,t:"安定度の向上策",
+ rows:[["2024","<b class='u'>過渡</b>安定度の向上のため、加速エネルギーを小さくする／減速領域を拡大する","o"],
+       ["2025","<b class='u'>定態</b>安定度の向上に対しては、加速エネルギーを小さくするか減速領域を拡大する","x"]],
+ en:"Which stability does 'reduce accelerating energy / widen the decelerating region' improve?",
+ fact:"<b>定態安定度の向上策</b> — 同期化力 K = dP<sub>e</sub>/dδ &gt; 0 の<b>領域を拡大</b>する。<br><b>過渡安定度の向上策</b> — 発電機の<b>加速エネルギーを小さく</b>するか、<b>減速領域を拡大</b>する。<br><b>両方に効く</b> — 系統の<b>直列リアクタンスを減少</b>（回線数増加、直列コンデンサ、太い電線）。<br><br>文中に「<b>加速エネルギー・減速領域</b>」があれば<b>過渡</b>。頭の単語と一致していれば ○。<b>命題4とこの命題6で4点。ほぼ確実に取れる。</b>"},
+
+{n:7,t:"P–f と Q–V の関連性",
+ rows:[["2024","有効電力と周波数との関連性が<b class='u'>存在しない</b>、無効電力と系統電圧との関連性が存在する","x"],
+       ["2025","有効電力と周波数との関連性が<b class='u'>存在する</b>伴に、無効電力と系統電圧との関連性<b class='u'>も</b>存在する","o"]],
+ en:"Are P–f and Q–V both coupled?",
+ fact:"電力系統制御の二本柱。<b>両方とも成立する</b>。<br>P ↔ f（周波数制御）／ Q ↔ V（電圧制御）<br><br>有効電力が余る → 周波数<b>上昇</b>／不足 → 周波数<b>低下</b>。無効電力が余る → 受電端電圧<b>上昇</b>／不足 → 受電端電圧<b>低下</b>。<br><br><b>片方でも「関連性がない」と書いてあれば ×。</b>"},
+
+{n:8,t:"架空送電線の線路定数",
+ rows:[["2024","作用インダクタンスは <b class='u'>1.3 [mH/km]</b> で、静電容量は <b class='u'>3〜7 [μF/km]</b>","x"],
+       ["2025","作用インダクタンスは <b class='u'>3.1 [mH/km]</b> で、静電容量は <b class='u'>0.3〜0.7 [μF/km]</b>","x"]],
+ en:"Line constants of an overhead transmission line.",
+ fact:"<b>架空送電線路</b> — L ≈ <b>1.3 [mH/km]</b>、C ≈ <b>10 [nF/km]</b>（＝0.01 μF/km）<br><b>地中線路（ケーブル）</b> — L ≈ 0.2〜0.5 [μH/m]、C ≈ <b>0.3〜0.7 [μF/km]</b><br><br><b>両年とも × だった。</b>2024は C が誤り、2025は L も C も誤り（0.3〜0.7 はケーブルの値）。この命題が ○ になるのは「架空 … 1.3 mH/km … 10 nF/km」または「<b>ケーブル</b> … 0.3〜0.7 μF/km」と書かれた場合のみ。ケーブルの静電容量は架空線の <b>10倍以上</b>。"},
+
+{n:9,t:"反限時保護継電器",
+ rows:[["2024","検出量が多いほど保護動作を<b class='u'>遅くする</b>特性がある","x"],
+       ["2025","検出量が多いほど保護動作を<b class='u'>速くする</b>特性がある","o"]],
+ en:"Inverse-time relay characteristic.",
+ fact:"講義原文 — 「<b>反限時：検出量が多いほど動作が速くする</b>」<br><br><b>瞬時動作</b>＝なるべく速く／<b>定限時</b>＝遅延を一定に／<b>反限時</b>＝検出量が多いほど速い／<b>比例限時</b>＝検出量に比例して遅延。<br><br>理屈：事故電流が大きい＝重大な事故 → <b>一刻も早く切る</b>。だから「多いほど速い」が自然。"},
+
+{n:10,t:"ヒステリシス特性をもつ継電器",
+ rows:[["2024","<b class='u'>デジタル型</b>継電器にはヒステリシス特性が存在する","x"],
+       ["2025","<b class='u'>アナログ静止型</b>継電器にはヒステリシス特性が存在する","x"]],
+ en:"Which relay type has a hysteresis characteristic?",
+ fact:"ヒステリシス特性をもつのは<b>アナログ電磁形継電器の「可動鉄心形」だけ</b>（動作値と復帰値の差が大きい）。<br><br>アナログ電磁形 <b>誘導型</b>＝差がない／<b>アナログ静止型</b>＝電子回路で演算、機械部分なし／<b>デジタル形</b>＝マイコンで演算。いずれもヒステリシスなし。<br><br><b>両年とも × だった。</b>○ になるのは「アナログ電磁形（可動鉄心形）」と書かれた場合のみ。"}
+];
+
+const ALWAYS_O=["発電から需要家に至るまでの一連のシステム","最高送電電圧は 500 kV","熱源の温度差を<b>開ければ</b>効率が上がる","湿り蒸気は水蒸気と液体水が共存","超臨界水蒸気は水の第4形態","現在の原発は<b>核分裂</b>","安全システムは複数必須","ガバナは回転速度を<b>安定</b>する装置","I-V カーブは太陽電池の電気特性","独立型 PV システムは存在する","<b>遮断器</b>は電流を強制遮断できる","<b>断路器</b>は開放的／消弧装置がない","三相3線式が主要方式","<b>夏季</b>にたるみが大きい","鋼心アルミより線は広範囲で利用","架空 → X<sub>L</sub> ／ 地中 → C","円線図の半径は系統電圧と関連","運転点は<b>受電端</b>の電力で決まる","調相は<b>無効電力</b>を調整して電圧を保つ","調相装置は<b>負荷側</b>に設置","雷サージは<b>外部</b>過電圧","相互インダクタンス → <b>電磁</b>誘導障害","静電容量 → <b>静電</b>誘導障害","再閉路は信頼度向上で広範囲に使用"];
+const ALWAYS_X=["単独熱源でカルノーサイクルが実現できる","常温の水は飽和水である","乾き蒸気は 100℃ を超えられない","よく使われる原子炉は <b>BWR のみ</b>","ガバナは機械式しかない／水車にしか使えない","ガバナの原理は正帰還","太陽電池モジュールを<b>そのまま</b>系統に繋げる","交流送電は <b>500 km 以上</b>に適応する","三相4線式が主要方式","<b>断路器</b>が電流を強制遮断できる","<b>遮断器</b>が開放的な機器である","断路器に消弧装置が<b>ある</b>","<b>冬季</b>にたるみが大きい","架空送電線と鉄塔が<b>そのまま</b>繋がっている","キャパシタンスが<b>架空</b>線の支配的特性","リアクタンスが<b>地中</b>線の支配的特性","運転点は<b>送電端の電力入力</b>で決まる","調相は<b>有効電力</b>を調整すること","調相装置は<b>電源側</b>に設置される","サージ性過電圧は<b>数サイクル持続</b>する","避雷器は<b>唯一</b>の過電圧対策","送電線電磁界は人体への影響が著しい","<b>負荷保護</b>は存在する","本線予備線方式は<b>広範囲</b>に使用される","柱上変圧器の効率が<b>良い</b>","配電系統は技術的に送電系統と<b>同じ</b>"];
+
+/* ============ RENDER ============ */
+const esc=s=>s;
+
+function gridRows(tb,vals,cls,anchor){
+  const n=vals.length, half=n>10?10:n, rows=[];
+  for(let s=0;s<n;s+=half){
+    const hd=document.createElement('tr'), bd=document.createElement('tr');
+    for(let i=s;i<s+half&&i<n;i++){
+      const th=document.createElement('th');th.textContent=i+1;hd.appendChild(th);
+      const td=document.createElement('td');
+      td.textContent=vals[i];
+      td.className=cls+(cls==='tf'&&vals[i]==='×'?' no':'');
+      td.tabIndex=0;td.setAttribute('role','link');
+      td.setAttribute('aria-label',(anchor==='mc'?'択一':'正誤')+(i+1)+'へ移動');
+      const id=anchor+(i+1);
+      td.onclick=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})};
+      td.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();td.onclick()}};
+      bd.appendChild(td);
+    }
+    rows.push(hd,bd);
+  }
+  rows.forEach(r=>tb.appendChild(r));
+}
+gridRows(document.querySelector('#g1 tbody'),KEY1,'','mc');
+gridRows(document.querySelector('#g2 tbody'),KEY2,'tf','tf');
+
+function miniTable(data){
+  const t=document.createElement('table');t.className='mini';
+  data.forEach((row,ri)=>{
+    const tr=document.createElement('tr');
+    row.forEach(c=>{
+      const cell=document.createElement(ri===0?'th':'td');
+      cell.innerHTML=c;tr.appendChild(cell);
+    });
+    t.appendChild(tr);
+  });
+  return t;
+}
+
+const mcList=document.getElementById('mcList');
+MC.forEach(q=>{
+  const sec=document.createElement('section');
+  sec.className='q'+(q.conf===2?' flag':'');
+  sec.id='mc'+q.n;
+  const badge=q.conf===2?'<span class="badge warn">要注意</span>':'<span class="badge ok">確定</span>';
+  sec.innerHTML=`<div class="q-head"><span class="qn">Q${q.n}</span><span class="qt">${q.t}</span>${badge}</div>
+    <p class="qe">${q.e}</p>`;
+  q.opts.forEach(o=>{
+    const d=document.createElement('div');
+    const kind=o[0].split(' ')[0];
+    d.className='opt '+o[0];
+    const glyph=kind==='o'?'○':kind==='x'?'×':'△';
+    d.innerHTML=`<div class="mark">${glyph}</div><div>
+      <div class="jp">${o[1]}</div>
+      ${o[2]?`<div class="en">${o[2]}</div>`:''}
+      ${o[3]?`<div class="why">${o[3]}</div>`:''}</div>`;
+    sec.appendChild(d);
+  });
+  const tail=document.createElement('div');
+  if(q.eq)tail.innerHTML+=`<div class="eq">${q.eq}</div>`;
+  if(q.flow)tail.innerHTML+=`<div class="flow">${q.flow}</div>`;
+  if(q.fact)tail.innerHTML+=`<div class="fact"><span class="lbl">${q.fact[0]}</span>${q.fact[1]}</div>`;
+  if(q.note)tail.innerHTML+=`<div class="note ${q.note[0]}"><span class="lbl">${q.note[1]}</span><br>${q.note[2]}</div>`;
+  sec.appendChild(tail);
+  if(q.mini)sec.appendChild(miniTable(q.mini));
+  if(q.mini2)sec.appendChild(miniTable(q.mini2));
+  mcList.appendChild(sec);
+});
+
+const tfList=document.getElementById('tfList');
+TF.forEach(p=>{
+  const sec=document.createElement('section');
+  sec.className='tf';sec.id='tf'+p.n;
+  let rows=p.rows.map(r=>`<tr><td style="white-space:nowrap;font-size:12px;color:var(--ink-3)">${r[0]}</td><td>${r[1]}</td><td class="ans ${r[2]}">${r[2]==='o'?'○':'×'}</td></tr>`).join('');
+  sec.innerHTML=`<div class="tf-head"><span class="tf-n">命題 ${p.n}</span><span class="tf-t">${p.t}</span></div>
+    <p class="qe">${p.en}</p>
+    <table class="yr"><tr><th>年度</th><th>出題された文</th><th style="text-align:center">答</th></tr>${rows}</table>
+    <div class="fact"><span class="lbl">覚えるべき事実</span>${p.fact}</div>`;
+  tfList.appendChild(sec);
+});
+
+document.getElementById('listO').innerHTML=ALWAYS_O.map(s=>`<li>${s}</li>`).join('');
+document.getElementById('listX').innerHTML=ALWAYS_X.map(s=>`<li>${s}</li>`).join('');
+
+/* ============ CONTROLS ============ */
+const body=document.body;
+const bN=document.getElementById('mNone'),bO=document.getElementById('mO'),bX=document.getElementById('mX');
+function setMode(m){
+  body.classList.toggle('mode-o',m==='o');
+  body.classList.toggle('mode-x',m==='x');
+  bN.setAttribute('aria-pressed',m==='n');
+  bO.setAttribute('aria-pressed',m==='o');
+  bX.setAttribute('aria-pressed',m==='x');
+}
+bN.onclick=()=>setMode('n');bO.onclick=()=>setMode('o');bX.onclick=()=>setMode('x');
+
+const bHide=document.getElementById('mHide');
+bHide.onclick=()=>{
+  const on=!body.classList.contains('hide');
+  body.classList.toggle('hide',on);
+  bHide.setAttribute('aria-pressed',on);
+  bHide.textContent=on?'答を表示':'答を隠す';
+  document.querySelectorAll('.shown').forEach(e=>e.classList.remove('shown'));
+};
+document.addEventListener('click',e=>{
+  if(!body.classList.contains('hide'))return;
+  const row=e.target.closest('.opt, .tf');
+  if(row)row.classList.toggle('shown');
+});
+
+const qi=document.getElementById('q');
+qi.oninput=()=>{
+  const v=qi.value.trim().toLowerCase();
+  let any=false;
+  document.querySelectorAll('.q, .tf').forEach(sec=>{
+    const hit=!v||sec.textContent.toLowerCase().includes(v);
+    sec.classList.toggle('hidden',!hit);
+    if(hit)any=true;
+  });
+  let msg=document.getElementById('nores');
+  if(!any&&v){
+    if(!msg){msg=document.createElement('p');msg.id='nores';msg.className='nores';msg.textContent='該当なし';mcList.appendChild(msg)}
+  }else if(msg)msg.remove();
+};
+
+/* ============ QUIZ ENGINE ============ */
+/* 出題プールの例外設定。
+   skip    : 選択肢がメタ表現なので自動生成から除外（別途 EXTRA で出題）
+   noQuiz  : そのインデックスの選択肢を一切使わない（「以上全部」など）
+   noTF    : ○×形式に転用しない（単語だけの選択肢など）
+   dirs    : 使える設問方向を限定
+   prompt  : 設問文の上書き                                              */
+const QCFG={
+  8 :{skip:true},
+  12:{noQuiz:[5]},
+  13:{noQuiz:[3]},
+  18:{dirs:['x'],noTF:true,prompt:{x:'電力系統の保護対象として<b>存在しない</b>のはどれか。'}},
+  19:{noTF:[5]}
+};
+
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);const t=a[i];a[i]=a[j];a[j]=t}return a}
+function take(a,k){return shuffle(a).slice(0,k)}
+const kindOf=f=>f.split(' ')[0];
+
+function noteHTML(q){
+  let h='';
+  if(q.eq)h+='<div class="eq">'+q.eq+'</div>';
+  if(q.note)h+='<div class="note '+q.note[0]+'"><span class="lbl">'+q.note[1]+'</span><br>'+q.note[2]+'</div>';
+  return h;
+}
+
+/* ---- 択一：プールから設問方向つきで組み立てる ---- */
+function buildMC(q,dir){
+  const cfg=QCFG[q.n]||{};
+  if(cfg.skip)return null;
+  if(cfg.dirs&&cfg.dirs.indexOf(dir)<0)return null;
+  const ban=new Set(cfg.noQuiz||[]);
+  const pool={o:[],x:[]};
+  q.opts.forEach((op,i)=>{if(ban.has(i))return;const k=kindOf(op[0]);if(pool[k])pool[k].push(op)});
+  const ans=pool[dir],dis=pool[dir==='o'?'x':'o'];
+  if(!ans.length||dis.length<2)return null;
+  const keyed=ans.filter(o=>/pick|avoid/.test(o[0]));
+  const correct=(keyed.length&&Math.random()<0.65)?keyed[rnd(keyed.length)]:ans[rnd(ans.length)];
+  let n=Math.min(4,1+dis.length);
+  if(dis.length>=4&&Math.random()<0.35)n=5;
+  const chosen=shuffle([correct].concat(take(dis,n-1)));
+  const head=(cfg.prompt&&cfg.prompt[dir])?cfg.prompt[dir]
+            :('次のうち<b>'+(dir==='o'?'正しい':'間違っている')+'</b>のはどれか。');
+  return {
+    fmt:'mc',anchor:'mc'+q.n,topic:q.t,
+    tag:'択一 ・ '+(dir==='o'?'<b>正しいのは</b>':'<b>間違うのは</b>'),
+    prompt:'Q'+q.n+'　'+q.t+' — '+head,
+    en:q.e,
+    choices:chosen.map(o=>({html:o[1],en:o[2],why:o[3],ok:o===correct})),
+    extra:noteHTML(q)
+  };
+}
+
+/* ---- 択一の選択肢を1つ抜いて○×問題にする ---- */
+function buildTFfromMC(q){
+  const cfg=QCFG[q.n]||{};
+  if(cfg.skip||cfg.noTF===true)return null;
+  const ban=new Set([].concat(cfg.noQuiz||[],Array.isArray(cfg.noTF)?cfg.noTF:[]));
+  const cand=[];
+  q.opts.forEach((op,i)=>{if(ban.has(i))return;const k=kindOf(op[0]);if(k==='o'||k==='x')cand.push([k,op])});
+  if(!cand.length)return null;
+  const c=cand[rnd(cand.length)];
+  return {
+    fmt:'tf',anchor:'mc'+q.n,topic:q.t,tag:'○× ・ 択一の選択肢より',
+    prompt:'Q'+q.n+'　'+q.t+' — 次の記述は正しいか。',
+    en:q.e,stmt:c[1][1],ans:c[0],why:c[1][3]||'',extra:noteHTML(q)
+  };
+}
+
+/* ---- 正誤命題：過去の出題文からランダムに1つ ---- */
+function buildTFprop(p){
+  const r=p.rows[rnd(p.rows.length)];
+  return {
+    fmt:'tf',anchor:'tf'+p.n,topic:p.t,tag:'○× ・ 正誤問題',
+    prompt:'命題'+p.n+'　'+p.t+' — 次の記述は正しいか。',
+    en:p.en,year:r[0]+' 出題',stmt:r[1],ans:r[2],why:p.fact,extra:''
+  };
+}
+
+/* ---- 正誤命題を4択に組み替える（他の命題から錯乱肢を借りる） ---- */
+function buildMCfromTF(p,dir){
+  const mine=p.rows.filter(r=>r[2]===dir);
+  if(!mine.length)return null;
+  const other=[];
+  TF.forEach(q=>{if(q.n===p.n)return;q.rows.forEach(r=>{if(r[2]!==dir)other.push({p:q,r:r})})});
+  if(other.length<2)return null;
+  const c=mine[rnd(mine.length)];
+  const seen=new Set(),dis=[];
+  shuffle(other).forEach(o=>{
+    if(dis.length>=3||seen.has(o.p.n))return;
+    seen.add(o.p.n);dis.push(o);
+  });
+  const list=shuffle([{p:p,r:c,me:true}].concat(dis));
+  return {
+    fmt:'mc',anchor:'tf'+p.n,topic:p.t,
+    tag:'択一 ・ 正誤命題より ・ '+(dir==='o'?'<b>正しいのは</b>':'<b>間違うのは</b>'),
+    prompt:'次のうち<b>'+(dir==='o'?'正しい':'間違っている')+'</b>記述はどれか。',
+    en:'',
+    choices:list.map(o=>({html:o.r[1],en:'',why:'命題'+o.p.n+'「'+o.p.t+'」／'+o.r[0]+' 出題',ok:!!o.me})),
+    extra:'<div class="fact"><span class="lbl">覚えるべき事実（命題'+p.n+'）</span>'+p.fact+'</div>'
+  };
+}
+
+/* ---- Q8 ワット時容量：数値問題として別建て ---- */
+const WH=[
+  {y:'2024',m:'iPhone 15 Pro Max',c:4422},
+  {y:'2025',m:'iPhone 16 Pro Max',c:4685},
+  {y:'2026 予測',m:'iPhone 17 Pro Max',c:5088}
+];
+const whVal=c=>(c*3.7/1000).toFixed(2);
+const WH_EX='<div class="eq">W [Wh] = C [mAh] × V [V] ÷ 1000</div>'+
+  '<div class="note warn"><span class="lbl">選択肢の形</span><br>'+
+  '<b>同じ数字で単位だけ [Ah] にしたダミー</b>が必ず混ざる。ワット時容量を聞かれているので単位は必ず <b>[Wh]</b>。</div>';
+function buildWh(fmt){
+  const a=WH[rnd(WH.length)];
+  const b=WH.filter(w=>w!==a)[rnd(WH.length-1)];
+  const va=whVal(a.c),vb=whVal(b.c);
+  if(fmt==='tf'){
+    const good=Math.random()<0.5;
+    const shown=good?(va+' [Wh]'):(Math.random()<0.5?va+' [Ah]':vb+' [Wh]');
+    return {fmt:'tf',anchor:'mc8',topic:'リチウムイオン電池のワット時容量',tag:'○× ・ 計算',
+      prompt:'Q8　リチウムイオン電池のワット時容量 — 次の記述は正しいか。',
+      en:'Watt-hour capacity of a Li-ion battery',
+      stmt:a.m+'（'+a.c+' [mAh]、3.7 [V]）のワット時容量は <b>'+shown+'</b> である',
+      ans:good?'o':'x',
+      why:a.c+' × 3.7 ÷ 1000 = <b>'+va+' [Wh]</b>。'+(good?'':'単位または数値が違う。'),
+      extra:WH_EX};
+  }
+  const opts=[{t:va+' [Wh]',ok:true},{t:va+' [Ah]'},{t:vb+' [Wh]'},{t:vb+' [Ah]'}];
+  return {fmt:'mc',anchor:'mc8',topic:'リチウムイオン電池のワット時容量',tag:'択一 ・ 計算',
+    prompt:'Q8　'+a.m+'（電池容量 '+a.c+' [mAh]、公称電圧 3.7 [V]）の<b>ワット時容量</b>はどれか。',
+    en:'Watt-hour capacity of a Li-ion battery',
+    choices:shuffle(opts).map(o=>({html:o.t,en:'',ok:!!o.ok,
+      why:o.ok?(a.c+' × 3.7 ÷ 1000 = '+va+' [Wh]'):'数値または単位が合わない。ワット時容量の単位は [Wh]。'})),
+    extra:WH_EX};
+}
+
+/* ---- 1つの論点を、指定形式でランダムに実体化する ---- */
+function materialise(s,fmt){
+  let it=null;
+  if(s.type==='mc'){
+    const dirs=(QCFG[s.q.n]||{}).dirs||['o','x'];
+    const d=dirs[rnd(dirs.length)],e=(d==='o'?'x':'o');
+    if(fmt==='tf')        it=buildTFfromMC(s.q)||buildMC(s.q,d)||buildMC(s.q,e);
+    else if(fmt==='mc'||fmt==='orig') it=buildMC(s.q,d)||buildMC(s.q,e);
+    else if(Math.random()<0.62) it=buildMC(s.q,d)||buildMC(s.q,e)||buildTFfromMC(s.q);
+    else                  it=buildTFfromMC(s.q)||buildMC(s.q,d)||buildMC(s.q,e);
+  }else if(s.type==='tf'){
+    const d=Math.random()<0.5?'o':'x',e=(d==='o'?'x':'o');
+    if(fmt==='tf'||fmt==='orig') it=buildTFprop(s.p);
+    else if(fmt==='mc')   it=buildMCfromTF(s.p,d)||buildMCfromTF(s.p,e)||buildTFprop(s.p);
+    else if(Math.random()<0.7) it=buildTFprop(s.p);
+    else                  it=buildMCfromTF(s.p,d)||buildMCfromTF(s.p,e)||buildTFprop(s.p);
+  }else if(s.type==='wh'){
+    if(fmt==='tf')        it=buildWh('tf');
+    else if(fmt==='wild') it=buildWh(Math.random()<0.6?'mc':'tf');
+    else                  it=buildWh('mc'); /* orig & mc: real exam calc problems are 4択-style here */
+  }
+  if(it)it.src=s;
+  return it;
+}
+
+function sources(scope){
+  const s=[];
+  if(scope!=='tf'){MC.forEach(q=>{if(!(QCFG[q.n]||{}).skip)s.push({type:'mc',q:q})});s.push({type:'wh'})}
+  if(scope!=='mc'){TF.forEach(p=>s.push({type:'tf',p:p}))}
+  return s;
+}
+function makeSession(srcs,want,fmt){
+  const out=[];let guard=0;
+  if(!want)want=srcs.length;
+  while(out.length<want&&guard<40){
+    guard++;
+    const bag=shuffle(srcs);
+    for(let i=0;i<bag.length&&out.length<want;i++){
+      const it=materialise(bag[i],fmt);
+      if(it)out.push(it);
+    }
+    if(!out.length)break;
+  }
+  return out.slice(0,want);
+}
+
+/* ============ QUIZ UI ============ */
+const S={items:[],i:0,ans:[],locked:false,opt:{count:'10',scope:'all',fmt:'orig',fb:'now',showEn:true}};
+const qzView=document.getElementById('quizView'),
+      qzSetup=document.getElementById('qzSetup'),
+      qzRun=document.getElementById('qzRun'),
+      qzDone=document.getElementById('qzDone'),
+      qzCard=document.getElementById('qzCard'),
+      qzFoot=document.getElementById('qzFoot'),
+      tabStudy=document.getElementById('tabStudy'),
+      tabQuiz=document.getElementById('tabQuiz'),
+      qzEnToggle=document.getElementById('qzEnToggle'),
+      qzBackSetup=document.getElementById('qzBackSetup');
+
+function applyEnState(){
+  qzRun.classList.toggle('en-off',!S.opt.showEn);
+  qzEnToggle.setAttribute('aria-pressed',S.opt.showEn);
+  qzEnToggle.textContent=S.opt.showEn?'EN 表示':'EN 非表示';
+}
+qzEnToggle.onclick=()=>{S.opt.showEn=!S.opt.showEn;applyEnState()};
+applyEnState();
+
+qzBackSetup.onclick=()=>{
+  if(S.i<S.items.length&&!window.confirm('現在の進行状況は失われます。設定画面に戻りますか？'))return;
+  qzRun.hidden=true;qzDone.hidden=true;qzSetup.hidden=false;
+  window.scrollTo({top:0,behavior:'auto'});
+};
+
+function setView(v){
+  body.classList.toggle('quiz-on',v==='quiz');
+  qzView.hidden=(v!=='quiz');
+  tabStudy.setAttribute('aria-pressed',v==='study');
+  tabQuiz.setAttribute('aria-pressed',v==='quiz');
+}
+tabStudy.onclick=()=>{setView('study');window.scrollTo({top:0,behavior:'auto'})};
+tabQuiz.onclick=()=>{setView('quiz');window.scrollTo({top:0,behavior:'auto'})};
+function goStudy(anchor){
+  setView('study');
+  const el=document.getElementById(anchor);
+  if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),20);
+}
+
+document.querySelectorAll('.chips').forEach(g=>{
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    S.opt[g.dataset.g]=b.dataset.v;
+  });
+});
+
+function start(srcs){
+  S.items=makeSession(srcs||sources(S.opt.scope),parseInt(S.opt.count,10),S.opt.fmt);
+  S.i=0;S.ans=[];
+  if(!S.items.length){alert('この条件では問題を作れません。設定を変えてください。');return}
+  qzSetup.hidden=true;qzDone.hidden=true;qzRun.hidden=false;
+  renderCard();window.scrollTo({top:0,behavior:'auto'});
+}
+document.getElementById('qzStart').onclick=()=>start(null);
+
+function renderCard(){
+  S.locked=false;
+  const it=S.items[S.i],n=S.items.length;
+  document.getElementById('qzCount').textContent=(S.i+1)+' / '+n;
+  document.getElementById('qzBar').style.width=(S.i/n*100)+'%';
+  const right=S.ans.filter(a=>a.ok).length;
+  document.getElementById('qzScore').innerHTML=(S.opt.fb==='end')?'採点は最後'
+    :(S.ans.length?('正解 <b>'+right+'</b> / '+S.ans.length):'&nbsp;');
+
+  let h='<div class="qz-kind">'+it.tag+'</div><div class="qz-prompt">'+it.prompt+'</div>';
+  if(it.en)h+='<p class="qz-en">'+it.en+'</p>';
+  if(it.fmt==='tf'){
+    h+='<div class="qz-stmt">'+(it.year?'<span class="qz-yr">'+it.year+'</span>':'')+it.stmt+'</div>'+
+       '<div class="qz-tfrow">'+
+       '<button class="qz-tf" data-v="o">○<small>正しい</small></button>'+
+       '<button class="qz-tf" data-v="x">×<small>間違い</small></button></div>';
+  }else{
+    h+=it.choices.map((c,i)=>
+      '<button class="qzopt" data-i="'+i+'"><span class="ltr">'+'ABCDE'[i]+'</span>'+
+      '<span><span class="jp">'+c.html+'</span>'+
+      (c.en?'<span class="en">'+c.en+'</span>':'')+
+      (c.why?'<span class="why">'+c.why+'</span>':'')+'</span></button>').join('');
+  }
+  qzCard.innerHTML=h;
+  qzFoot.innerHTML='';
+  qzCard.querySelectorAll('.qzopt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  qzCard.querySelectorAll('.qz-tf').forEach(b=>b.onclick=()=>answer(b.dataset.v));
+}
+
+function answer(v){
+  if(S.locked)return;
+  S.locked=true;
+  const it=S.items[S.i];
+  const ok=(it.fmt==='tf')?(v===it.ans):!!it.choices[v].ok;
+  S.ans.push({ok:ok,it:it,chosen:v});
+  if(S.opt.fb==='end'){next();return}
+  reveal(v,ok);
+}
+
+function reveal(v,ok){
+  const it=S.items[S.i];
+  let correctLabel='';
+  if(it.fmt==='tf'){
+    qzCard.querySelectorAll('.qz-tf').forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.v===it.ans)b.classList.add('right');
+      else if(b.dataset.v===v)b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    correctLabel=(it.ans==='o'?'○':'×');
+  }else{
+    qzCard.querySelectorAll('.qzopt').forEach(b=>{
+      const i=+b.dataset.i;b.disabled=true;b.classList.add('done');
+      if(it.choices[i].ok){b.classList.add('right');correctLabel='ABCDE'[i]}
+      else if(i===v)b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+  }
+  let tail='<div class="qz-verdict '+(ok?'ok':'ng')+'">'+(ok?'正解':'不正解　—　正解は '+correctLabel)+'</div>';
+  if(it.fmt==='tf'&&it.why)tail+='<div class="fact"><span class="lbl">理由</span>'+it.why+'</div>';
+  if(it.extra)tail+=it.extra;
+  qzCard.insertAdjacentHTML('beforeend',tail);
+  const last=(S.i===S.items.length-1);
+  qzFoot.innerHTML='<button class="btn ink" id="qzNext">'+(last?'結果を見る':'次へ')+'</button>'+
+    '<button class="qz-link" id="qzJump">この論点を解説で読む →</button>';
+  document.getElementById('qzNext').onclick=next;
+  document.getElementById('qzJump').onclick=()=>goStudy(it.anchor);
+}
+
+function next(){
+  S.i++;
+  if(S.i>=S.items.length)finish();else renderCard();
+}
+
+function finish(){
+  qzRun.hidden=true;qzDone.hidden=false;
+  const tot=S.ans.length,right=S.ans.filter(a=>a.ok).length;
+  const pct=Math.round(right/tot*100);
+  const msg=pct>=90?'この調子。反転させられても中身で答えられている。'
+          :pct>=70?'あと一歩。間違えた論点は解説に戻って読み直すこと。'
+          :pct>=50?'選択肢の反転に引っかかっている。○×の理由まで言えるようにする。'
+                  :'まず「常に○ / 常に×」早見表を通しで読んでから、もう一度。';
+  let rows='';
+  S.ans.forEach((a,i)=>{
+    rows+='<li><span class="mk '+(a.ok?'ok':'ng')+'">'+(a.ok?'✓':'✗')+'</span>'+
+      '<span>'+(i+1)+'. '+a.it.topic+' <button class="qz-link" data-a="'+a.it.anchor+'">解説</button></span>'+
+      '<span class="tag">'+(a.it.fmt==='tf'?'○×':'択一')+'</span></li>';
+  });
+  const wrong=S.ans.filter(a=>!a.ok);
+  qzDone.innerHTML='<div class="qz-res">'+
+    '<p class="qz-big">'+right+' <span style="font-size:22px;color:var(--ink-3)">/ '+tot+'</span></p>'+
+    '<p class="qz-sub">正答率 '+pct+'%　—　'+msg+'</p>'+
+    '<ul class="qz-list">'+rows+'</ul>'+
+    '<div class="qz-foot" style="margin-top:0">'+
+      '<button class="btn" id="qzAgain">もう一度（別の出題で）</button>'+
+      (wrong.length?'<button class="btn ghost" id="qzWrong">間違えた '+wrong.length+' 論点だけ</button>':'')+
+      '<button class="btn ghost" id="qzBack">設定に戻る</button>'+
+    '</div></div>';
+  qzDone.querySelectorAll('.qz-list .qz-link').forEach(b=>b.onclick=()=>goStudy(b.dataset.a));
+  document.getElementById('qzAgain').onclick=()=>start(null);
+  document.getElementById('qzBack').onclick=()=>{qzDone.hidden=true;qzSetup.hidden=false;window.scrollTo({top:0})};
+  const w=document.getElementById('qzWrong');
+  if(w)w.onclick=()=>{
+    const seen=new Set(),srcs=[];
+    wrong.forEach(a=>{const k=a.it.anchor;if(!seen.has(k)){seen.add(k);srcs.push(a.it.src)}});
+    const keep=S.opt.count;S.opt.count=String(srcs.length);
+    start(srcs);S.opt.count=keep;
+  };
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+/* ---- keyboard ---- */
+document.addEventListener('keydown',e=>{
+  if(!body.classList.contains('quiz-on'))return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(qzRun.hidden)return;
+  if(e.key==='Enter'||e.key===' '){
+    const n=document.getElementById('qzNext');
+    if(n){e.preventDefault();n.click()}
+    return;
+  }
+  if(S.locked)return;
+  const it=S.items[S.i];
+  if(it.fmt==='tf'){
+    const k=e.key.toLowerCase();
+    if(k==='o'||k==='1'){e.preventDefault();answer('o')}
+    else if(k==='x'||k==='2'){e.preventDefault();answer('x')}
+  }else if(/^[1-5]$/.test(e.key)){
+    const i=+e.key-1;
+    if(i<it.choices.length){e.preventDefault();answer(i)}
+  }
+});
+
+setView('study');
+</script>
+</body>
+</html>
